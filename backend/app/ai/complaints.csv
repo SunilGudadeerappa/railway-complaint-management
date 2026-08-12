@@ -1,0 +1,46 @@
+text,category
+"coach is dirty and full of garbage",Cleanliness
+"train compartment is not clean",Cleanliness
+"toilet is very dirty",Cleanliness
+"garbage is overflowing in the coach",Cleanliness
+"coach floor is dirty",Cleanliness
+"food served in train is stale",Food
+"food quality is very poor",Food
+"the meal is cold and not fresh",Food
+"bad food was served in the train",Food
+"catering staff provided spoiled food",Food
+"there is no security in the coach",Security
+"someone stole my belongings from the train",Security
+"passengers are feeling unsafe in the coach",Security
+"there is suspicious activity in the compartment",Security
+"security staff is not available",Security
+"railway staff behaved rudely",Staff Behaviour
+"ticket examiner was rude to me",Staff Behaviour
+"staff member refused to help",Staff Behaviour
+"railway employee behaved badly",Staff Behaviour
+"staff was not cooperative",Staff Behaviour
+"unable to book my railway ticket",Ticketing
+"ticket booking failed",Ticketing
+"problem with my railway reservation",Ticketing
+"my ticket was not generated",Ticketing
+"payment completed but ticket was not booked",Ticketing
+"no water available in the coach",Water
+"water supply is not working",Water
+"washroom has no water",Water
+"drinking water is unavailable",Water
+"water tap is not working",Water
+"lights are not working in the coach",Electrical
+"fan is not working",Electrical
+"electrical socket is damaged",Electrical
+"coach lights are switched off",Electrical
+"charging point is not working",Electrical
+"seat is broken",Maintenance
+"coach door is damaged",Maintenance
+"window is broken",Maintenance
+"train compartment needs repair",Maintenance
+"broken seat needs maintenance",Maintenance
+"my complaint is about something else",Other
+"general railway issue",Other
+"other problem with the train",Other
+"there is another issue",Other
+"general problem during my journey",Other

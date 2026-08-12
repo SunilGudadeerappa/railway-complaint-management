@@ -1,0 +1,30 @@
+text,priority
+"coach has some dust",low
+"floor is slightly dirty",low
+"small cleanliness issue",low
+"minor problem with the coach",low
+"seat has a small issue",low
+"coach needs routine cleaning",low
+"fan is making a small noise",low
+"minor maintenance problem",low
+"coach is dirty",medium
+"garbage is overflowing",medium
+"washroom is dirty",medium
+"no water in washroom",medium
+"food quality is poor",medium
+"fan is not working",medium
+"lights are not working",medium
+"charging point is not working",medium
+"railway staff behaved rudely",medium
+"ticket booking problem",medium
+"water is not available in the coach",medium
+"someone is threatening passengers",high
+"passenger is being attacked",high
+"there is a security threat in the train",high
+"someone is carrying a dangerous weapon",high
+"fire has started in the coach",high
+"smoke is coming from the coach",high
+"medical emergency in the train",high
+"passenger has been seriously injured",high
+"major electrical failure in the coach",high
+"coach door is broken while train is moving",high

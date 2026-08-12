@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Complaints | RailCare AI</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- =========================
+         TOP NAVBAR
+    ========================== -->
+
+    <header class="dashboard-navbar">
+
+        <div class="logo">
+            🚆 RailCare AI
+        </div>
+
+        <div class="nav-user">
+
+            <div class="user-avatar" id="userAvatar">
+                U
+            </div>
+
+            <div class="user-info">
+
+                <strong id="userName">
+                    User
+                </strong>
+
+                <span>
+                    Passenger
+                </span>
+
+            </div>
+
+            <button
+                class="logout-button"
+                id="logoutButton"
+            >
+                Logout
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         DASHBOARD LAYOUT
+    ========================== -->
+
+    <div class="dashboard-layout">
+
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-title">
+                PASSENGER MENU
+            </div>
+
+
+            <a
+                href="dashboard.html"
+                class="sidebar-link"
+            >
+                🏠
+                <span>Dashboard</span>
+            </a>
+
+
+            <a
+                href="submit-complaint.html"
+                class="sidebar-link"
+            >
+                📝
+                <span>Submit Complaint</span>
+            </a>
+
+
+            <a
+                href="my-complaints.html"
+                class="sidebar-link active"
+            >
+                📋
+                <span>My Complaints</span>
+            </a>
+
+
+            <a
+                href="#"
+                class="sidebar-link"
+            >
+                🔔
+                <span>Notifications</span>
+            </a>
+
+
+            <a
+                href="#"
+                class="sidebar-link"
+            >
+                👤
+                <span>My Profile</span>
+            </a>
+
+
+            <div class="sidebar-bottom">
+
+                <button
+                    class="sidebar-logout"
+                    id="sidebarLogout"
+                >
+                    🚪 Logout
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =========================
+             MAIN CONTENT
+        ========================== -->
+
+        <main class="dashboard-content">
+
+
+            <!-- PAGE HEADER -->
+
+            <section class="complaint-page-header">
+
+                <span class="dashboard-label">
+                    COMPLAINT MANAGEMENT
+                </span>
+
+                <h1>
+                    My Complaints
+                </h1>
+
+                <p>
+                    View and track all complaints submitted
+                    from your account.
+                </p>
+
+            </section>
+
+
+            <!-- =========================
+                 SUMMARY CARDS
+            ========================== -->
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon blue">
+                        📋
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Total
+                        </span>
+
+                        <strong id="totalCount">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon orange">
+                        ⏳
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Submitted
+                        </span>
+
+                        <strong id="submittedCount">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon green">
+                        ✓
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Resolved
+                        </span>
+
+                        <strong id="resolvedCount">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon red">
+                        🚨
+                    </div>
+
+                    <div>
+
+                        <span>
+                            High Priority
+                        </span>
+
+                        <strong id="highPriorityCount">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 ACTION BAR
+            ========================== -->
+
+            <div class="complaints-action-bar">
+
+                <div>
+
+                    <h2>
+                        Complaint History
+                    </h2>
+
+                    <p>
+                        All complaints submitted by you.
+                    </p>
+
+                </div>
+
+
+                <a
+                    href="submit-complaint.html"
+                    class="dashboard-primary-button"
+                >
+                    + New Complaint
+                </a>
+
+            </div>
+
+
+            <!-- =========================
+                 COMPLAINTS
+            ========================== -->
+
+            <div
+                id="complaintsContainer"
+                class="my-complaints-container"
+            >
+
+                <div class="loading-box">
+                    Loading complaints...
+                </div>
+
+            </div>
+
+
+        </main>
+
+    </div>
+
+
+    <script src="js/api.js"></script>
+    <script src="js/my-complaints.js"></script>
+
+</body>
+
+</html>

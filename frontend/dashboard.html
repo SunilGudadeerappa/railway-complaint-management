@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Passenger Dashboard | RailCare AI</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- =========================
+         TOP NAVBAR
+    ========================== -->
+
+    <header class="dashboard-navbar">
+
+        <div class="logo">
+            🚆 RailCare AI
+        </div>
+
+        <div class="nav-user">
+
+            <div class="user-avatar" id="userAvatar">
+                U
+            </div>
+
+            <div class="user-info">
+
+                <strong id="userName">
+                    User
+                </strong>
+
+                <span>
+                    Passenger
+                </span>
+
+            </div>
+
+            <button
+                id="logoutButton"
+                class="logout-button"
+            >
+                Logout
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         DASHBOARD LAYOUT
+    ========================== -->
+
+    <div class="dashboard-layout">
+
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-title">
+                PASSENGER MENU
+            </div>
+
+
+            <a
+                href="dashboard.html"
+                class="sidebar-link active"
+            >
+                🏠
+                <span>Dashboard</span>
+            </a>
+
+
+            <a
+                href="submit-complaint.html"
+                class="sidebar-link"
+            >
+                📝
+                <span>Submit Complaint</span>
+            </a>
+
+
+            <a
+                href="my-complaints.html"
+                class="sidebar-link"
+            >
+                📋
+                <span>My Complaints</span>
+            </a>
+
+
+            <a
+                href="#"
+                class="sidebar-link"
+            >
+                🔔
+                <span>Notifications</span>
+            </a>
+
+
+            <a
+                href="#"
+                class="sidebar-link"
+            >
+                👤
+                <span>My Profile</span>
+            </a>
+
+
+            <div class="sidebar-bottom">
+
+                <button
+                    id="sidebarLogout"
+                    class="sidebar-logout"
+                >
+                    🚪 Logout
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =========================
+             MAIN CONTENT
+        ========================== -->
+
+        <main class="dashboard-content">
+
+
+            <!-- Welcome -->
+
+            <section class="welcome-section">
+
+                <div>
+
+                    <span class="dashboard-label">
+                        PASSENGER DASHBOARD
+                    </span>
+
+                    <h1>
+                        Welcome back,
+                        <span id="welcomeName">
+                            Passenger
+                        </span> 👋
+                    </h1>
+
+                    <p>
+                        Manage your railway complaints and
+                        track their progress from one place.
+                    </p>
+
+                </div>
+
+
+                <a
+                    href="submit-complaint.html"
+                    class="dashboard-primary-button"
+                >
+                    + Submit Complaint
+                </a>
+
+            </section>
+
+
+            <!-- =========================
+                 STATISTICS
+            ========================== -->
+
+            <section class="stats-grid">
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon blue">
+                        📋
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Total Complaints
+                        </span>
+
+                        <strong id="totalComplaints">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon orange">
+                        ⏳
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Pending
+                        </span>
+
+                        <strong id="pendingComplaints">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon green">
+                        ✓
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Resolved
+                        </span>
+
+                        <strong id="resolvedComplaints">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon red">
+                        🚨
+                    </div>
+
+                    <div>
+
+                        <span>
+                            High Priority
+                        </span>
+
+                        <strong id="highPriorityComplaints">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 QUICK ACTIONS
+            ========================== -->
+
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>
+                            Quick Actions
+                        </h2>
+
+                        <p>
+                            Frequently used passenger services.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="quick-action-grid">
+
+
+                    <a
+                        href="submit-complaint.html"
+                        class="quick-action-card"
+                    >
+
+                        <div class="quick-icon">
+                            📝
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Submit Complaint
+                            </h3>
+
+                            <p>
+                                Report a railway issue.
+                            </p>
+
+                        </div>
+
+                        <span class="arrow">
+                            →
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="my-complaints.html"
+                        class="quick-action-card"
+                    >
+
+                        <div class="quick-icon">
+                            📋
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Track Complaints
+                            </h3>
+
+                            <p>
+                                View your complaint status.
+                            </p>
+
+                        </div>
+
+                        <span class="arrow">
+                            →
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="#"
+                        class="quick-action-card"
+                    >
+
+                        <div class="quick-icon">
+                            🔔
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Notifications
+                            </h3>
+
+                            <p>
+                                View complaint updates.
+                            </p>
+
+                        </div>
+
+                        <span class="arrow">
+                            →
+                        </span>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 RECENT COMPLAINTS
+            ========================== -->
+
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>
+                            Recent Complaints
+                        </h2>
+
+                        <p>
+                            Your latest submitted complaints.
+                        </p>
+
+                    </div>
+
+                    <a
+                        href="my-complaints.html"
+                        class="view-all"
+                    >
+                        View All
+                    </a>
+
+                </div>
+
+
+                <div class="complaints-table-container">
+
+                    <table class="complaints-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Complaint ID
+                                </th>
+
+                                <th>
+                                    Category
+                                </th>
+
+                                <th>
+                                    Description
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th>
+                                    Priority
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="recentComplaints">
+
+                            <tr>
+
+                                <td colspan="5">
+                                    No complaints submitted yet.
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+
+</body>
+
+</html>
