@@ -2,17 +2,12 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Submit Complaint | RailCare AI</title>
-
-    <link rel="stylesheet" href="css/style.css">
+    <title>RailCare AI - Submit Complaint</title>
 
     <style>
-
         * {
             box-sizing: border-box;
         }
@@ -20,1173 +15,762 @@
         body {
             margin: 0;
             font-family: Arial, Helvetica, sans-serif;
-            background: #f5f7fb;
-            color: #1f2937;
+            background: #f4f7fb;
+            color: #172b4d;
         }
 
-        /* ==============================
-           NAVBAR
-        ============================== */
+        /* HEADER */
 
-        .navbar {
-            height: 65px;
-            background: #ffffff;
-            border-bottom: 1px solid #e5e7eb;
+        .header {
+            background: #123b70;
+            color: white;
+            padding: 18px 30px;
 
             display: flex;
-            align-items: center;
             justify-content: space-between;
-
-            padding: 0 35px;
+            align-items: center;
         }
 
-        .brand {
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .header p {
+            margin: 5px 0 0;
+            font-size: 13px;
+            opacity: .85;
+        }
+
+        .header-buttons {
             display: flex;
-            align-items: center;
             gap: 10px;
-
-            font-size: 20px;
-            font-weight: 700;
-
-            color: #175cd3;
         }
 
-        .brand-icon {
-            font-size: 25px;
+        .header-buttons button {
+            border: none;
+            padding: 10px 15px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
         }
 
-        .nav-right {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-        }
-
-        .user-name {
-            font-size: 14px;
-            font-weight: 600;
-            color: #344054;
+        .dashboard-btn {
+            background: white;
+            color: #123b70;
         }
 
         .logout-btn {
-            border: none;
-            background: #fef3f2;
-            color: #b42318;
-
-            padding: 9px 16px;
-
-            border-radius: 7px;
-
-            cursor: pointer;
-
-            font-size: 14px;
-            font-weight: 600;
+            background: #dc3545;
+            color: white;
         }
 
-        .logout-btn:hover {
-            background: #fee4e2;
-        }
+        /* MAIN */
 
-
-        /* ==============================
-           PAGE
-        ============================== */
-
-        .page-container {
-            max-width: 900px;
-            margin: 40px auto;
+        .container {
+            max-width: 850px;
+            margin: 30px auto;
             padding: 0 20px;
         }
 
-        .page-header {
+        .card {
+            background: white;
+            border-radius: 14px;
+            padding: 30px;
+
+            box-shadow:
+                0 4px 18px rgba(0, 0, 0, .08);
+        }
+
+        .title {
             margin-bottom: 25px;
         }
 
-        .page-header h1 {
-            margin: 0 0 8px;
-
-            font-size: 30px;
-
-            color: #101828;
-        }
-
-        .page-header p {
+        .title h2 {
             margin: 0;
+            font-size: 26px;
+        }
 
+        .title p {
             color: #667085;
-
-            font-size: 15px;
-
-            line-height: 1.6;
-        }
-
-
-        /* ==============================
-           CARD
-        ============================== */
-
-        .complaint-card {
-            background: #ffffff;
-
-            border-radius: 14px;
-
-            padding: 30px;
-
-            border: 1px solid #eaecf0;
-
-            box-shadow:
-                0 4px 15px rgba(16, 24, 40, 0.06);
-        }
-
-
-        /* ==============================
-           SECTIONS
-        ============================== */
-
-        .form-section {
-            margin-bottom: 32px;
-        }
-
-        .form-section-title {
-            margin-bottom: 20px;
-
-            padding-bottom: 12px;
-
-            border-bottom: 1px solid #eaecf0;
-        }
-
-        .form-section-title h2 {
-            margin: 0 0 5px;
-
-            font-size: 19px;
-
-            color: #101828;
-        }
-
-        .form-section-title p {
-            margin: 0;
-
-            color: #667085;
-
-            font-size: 13px;
-
+            margin-top: 8px;
             line-height: 1.5;
         }
 
 
-        /* ==============================
-           FORM GRID
-        ============================== */
+        /* FORM */
 
-        .form-grid {
+        .form-row {
             display: grid;
-
-            grid-template-columns: repeat(2, 1fr);
-
-            gap: 20px;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
         }
 
         .form-group {
-            display: flex;
-            flex-direction: column;
+            margin-bottom: 20px;
         }
 
-        .full-width {
-            grid-column: 1 / -1;
-        }
-
-
-        /* ==============================
-           LABELS
-        ============================== */
-
-        .form-group label {
+        label {
+            display: block;
             margin-bottom: 7px;
-
             font-size: 14px;
-
-            font-weight: 600;
-
+            font-weight: bold;
             color: #344054;
         }
 
         .required {
-            color: #d92d20;
+            color: #dc3545;
         }
 
-
-        /* ==============================
-           INPUTS
-        ============================== */
-
-        .form-group input,
-        .form-group textarea {
-
+        input,
+        textarea {
             width: 100%;
+            padding: 13px;
 
             border: 1px solid #d0d5dd;
-
             border-radius: 8px;
 
-            padding: 12px 13px;
-
-            font-size: 14px;
-
-            color: #101828;
-
-            background: #ffffff;
+            font-size: 15px;
+            font-family: inherit;
 
             outline: none;
-
-            transition:
-                border-color 0.2s,
-                box-shadow 0.2s;
         }
 
-        .form-group input {
-            height: 45px;
-        }
-
-        .form-group textarea {
-            min-height: 160px;
-
-            resize: vertical;
-
-            line-height: 1.6;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-
-            border-color: #175cd3;
+        input:focus,
+        textarea:focus {
+            border-color: #1769e0;
 
             box-shadow:
-                0 0 0 3px rgba(23, 92, 211, 0.10);
+                0 0 0 3px
+                rgba(23, 105, 224, .1);
         }
 
-        .form-help {
-            margin-top: 6px;
-
-            color: #667085;
-
-            font-size: 12px;
-
-            line-height: 1.5;
+        textarea {
+            min-height: 150px;
+            resize: vertical;
         }
 
+        /* IMAGE */
 
-        /* ==============================
-           AI INFORMATION
-        ============================== */
-
-        .ai-info-box {
-
-            display: flex;
-
-            align-items: flex-start;
-
-            gap: 15px;
-
-            padding: 18px;
-
-            margin-bottom: 20px;
-
-            background: #f5f9ff;
-
-            border: 1px solid #d6e4ff;
-
+        .upload-box {
+            border: 2px dashed #b8c2d1;
             border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            background: #fafbfc;
         }
 
-        .ai-info-icon {
-
-            width: 45px;
-            height: 45px;
-
-            display: flex;
-
-            align-items: center;
-            justify-content: center;
-
-            flex-shrink: 0;
-
-            background: #ffffff;
-
-            border-radius: 50%;
-
-            font-size: 23px;
+        .upload-icon {
+            font-size: 40px;
+            margin-bottom: 8px;
         }
 
-        .ai-info-content strong {
-
-            display: block;
-
-            margin-bottom: 5px;
-
-            color: #175cd3;
-
-            font-size: 15px;
-        }
-
-        .ai-info-content p {
-
-            margin: 0;
-
+        .upload-box p {
+            margin: 5px 0;
             color: #667085;
-
-            font-size: 13px;
-
-            line-height: 1.6;
+            font-size: 14px;
         }
 
-
-        /* ==============================
-           AI RESULTS
-        ============================== */
-
-        .ai-result-box {
-
-            display: grid;
-
-            grid-template-columns: repeat(2, 1fr);
-
-            gap: 15px;
+        .file-input {
+            margin-top: 15px;
         }
 
-        .ai-result {
+        .file-input input {
+            border: none;
+            padding: 5px;
+            background: transparent;
+        }
 
+        .image-preview {
+            display: none;
+            margin-top: 15px;
+        }
+
+        /* SUBMIT */
+
+        .submit-btn {
+            width: 100%;
             padding: 15px;
 
-            border: 1px solid #eaecf0;
-
-            background: #fafafa;
-
-            border-radius: 9px;
-        }
-
-        .ai-result-label {
-
-            margin-bottom: 7px;
-
-            color: #667085;
-
-            font-size: 12px;
-        }
-
-        .ai-result-value {
-
-            color: #344054;
-
-            font-size: 15px;
-
-            font-weight: 700;
-        }
-
-        .ai-pending {
-
-            color: #98a2b3;
-
-            font-weight: 500;
-        }
-
-
-        /* ==============================
-           MESSAGE
-        ============================== */
-
-        #formMessage {
-
-            display: none;
-
-            margin-bottom: 20px;
-
-            padding: 13px 15px;
-
-            border-radius: 8px;
-
-            font-size: 14px;
-
-            line-height: 1.5;
-        }
-
-        #formMessage.success {
-
-            display: block;
-
-            background: #ecfdf3;
-
-            color: #027a48;
-
-            border: 1px solid #abefc6;
-        }
-
-        #formMessage.error {
-
-            display: block;
-
-            background: #fef3f2;
-
-            color: #b42318;
-
-            border: 1px solid #fecdca;
-        }
-
-
-        /* ==============================
-           BUTTONS
-        ============================== */
-
-        .form-actions {
-
-            display: flex;
-
-            justify-content: flex-end;
-
-            gap: 12px;
-
-            margin-top: 10px;
-        }
-
-        .btn {
-
             border: none;
-
             border-radius: 8px;
 
-            padding: 12px 22px;
+            background: #1769e0;
+            color: white;
 
-            font-size: 14px;
-
-            font-weight: 600;
+            font-size: 16px;
+            font-weight: bold;
 
             cursor: pointer;
+
+            margin-top: 5px;
         }
 
-        .btn-cancel {
-
-            background: #f2f4f7;
-
-            color: #344054;
+        .submit-btn:hover {
+            background: #1256b8;
         }
 
-        .btn-cancel:hover {
-
-            background: #e4e7ec;
-        }
-
-        .btn-submit {
-
-            background: #175cd3;
-
-            color: #ffffff;
-        }
-
-        .btn-submit:hover {
-
-            background: #155eef;
-        }
-
-        .btn-submit:disabled {
-
+        .submit-btn:disabled {
             background: #98a2b3;
-
             cursor: not-allowed;
         }
 
+        /* NOTE */
 
-        /* ==============================
-           LOADING
-        ============================== */
+        .note {
+            margin-top: 20px;
+            padding: 14px;
 
-        .loading-text {
-
-            display: none;
-
-            margin-bottom: 10px;
-
-            text-align: right;
+            background: #f8f9fc;
+            border-radius: 8px;
 
             color: #667085;
-
             font-size: 13px;
+            line-height: 1.6;
         }
 
+        /* RESPONSIVE */
 
-        /* ==============================
-           MOBILE
-        ============================== */
+        @media (max-width: 650px) {
 
-        @media (max-width: 700px) {
-
-            .navbar {
-                padding: 0 18px;
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
             }
 
-            .user-name {
-                display: none;
+            .container {
+                margin-top: 20px;
             }
 
-            .page-container {
-                margin: 25px auto;
-                padding: 0 12px;
-            }
-
-            .complaint-card {
+            .card {
                 padding: 20px;
             }
 
-            .page-header h1 {
-                font-size: 25px;
-            }
-
-            .form-grid {
+            .form-row {
                 grid-template-columns: 1fr;
+                gap: 0;
             }
-
-            .full-width {
-                grid-column: auto;
-            }
-
-            .ai-result-box {
-                grid-template-columns: 1fr;
-            }
-
-            .form-actions {
-                flex-direction: column;
-            }
-
-            .btn {
-                width: 100%;
-            }
-
         }
-
     </style>
-
 </head>
 
 
 <body>
 
 
-    <!-- ==================================
-         NAVBAR
-    =================================== -->
+<!-- ======================================================
+     HEADER
+====================================================== -->
 
-    <header class="navbar">
+<header class="header">
 
-        <div class="brand">
+    <div>
 
-            <span class="brand-icon">
-                🚆
-            </span>
+        <h1>
+            🚆 RailCare AI
+        </h1>
 
-            <span>
-                RailCare AI
-            </span>
+        <p>
+            Railway Complaint Management System
+        </p>
 
-        </div>
-
-
-        <div class="nav-right">
-
-            <span
-                id="userName"
-                class="user-name"
-            >
-                Passenger
-            </span>
+    </div>
 
 
-            <button
-                type="button"
-                id="logoutButton"
-                class="logout-btn"
-            >
-                Logout
-            </button>
+    <div class="header-buttons">
 
-        </div>
+        <button
+            class="dashboard-btn"
+            onclick="goDashboard()"
+        >
+            Dashboard
+        </button>
 
-    </header>
+        <button
+            class="logout-btn"
+            onclick="logout()"
+        >
+            Logout
+        </button>
+
+    </div>
+
+</header>
 
 
+<!-- ======================================================
+     MAIN
+====================================================== -->
 
-    <!-- ==================================
-         MAIN
-    =================================== -->
+<main class="container">
 
-    <main class="page-container">
+    <div class="card">
 
 
-        <div class="page-header">
+        <!-- TITLE -->
 
-            <h1>
+        <div class="title">
+
+            <h2>
                 Submit a Complaint
-            </h1>
+            </h2>
 
             <p>
-                Describe the issue you experienced
-                during your railway journey. Our AI
-                will automatically identify the
-                category and priority.
+                Tell us about your railway service issue.
+                RailCare AI will automatically classify your
+                complaint and assign it to the appropriate department.
             </p>
 
         </div>
 
 
+        <!-- =================================================
+             FORM
+        ================================================== -->
 
-        <!-- ==================================
-             COMPLAINT CARD
-        =================================== -->
-
-        <div class="complaint-card">
-
-
-            <!-- MESSAGE -->
-
-            <div
-                id="formMessage"
-            ></div>
+        <form
+            id="complaintForm"
+        >
 
 
+            <!-- TRAIN DETAILS -->
 
-            <!-- ==================================
-                 FORM START
-            =================================== -->
-
-            <form
-                id="complaintForm"
-                novalidate
-            >
+            <div class="form-row">
 
 
-                <!-- ==============================
-                     RAILWAY INFORMATION
-                =============================== -->
+                <div class="form-group">
 
-                <div class="form-section">
+                    <label for="train_number">
 
+                        Train Number
+                        <span class="required">*</span>
 
-                    <div class="form-section-title">
+                    </label>
 
-                        <h2>
-                            Railway Information
-                        </h2>
-
-                        <p>
-                            Enter the details of the
-                            train and location.
-                        </p>
-
-                    </div>
-
-
-                    <div class="form-grid">
-
-
-                        <!-- TRAIN NUMBER -->
-
-                        <div class="form-group">
-
-                            <label
-                                for="trainNumber"
-                            >
-                                Train Number
-                            </label>
-
-                            <input
-                                type="text"
-                                id="trainNumber"
-                                name="train_number"
-                                placeholder="Example: 12627"
-                            >
-
-                        </div>
-
-
-                        <!-- TRAIN NAME -->
-
-                        <div class="form-group">
-
-                            <label
-                                for="trainName"
-                            >
-                                Train Name
-                            </label>
-
-                            <input
-                                type="text"
-                                id="trainName"
-                                name="train_name"
-                                placeholder="Example: Karnataka Express"
-                            >
-
-                        </div>
-
-
-                        <!-- STATION -->
-
-                        <div class="form-group">
-
-                            <label
-                                for="station"
-                            >
-                                Station
-                            </label>
-
-                            <input
-                                type="text"
-                                id="station"
-                                name="station"
-                                placeholder="Example: Bengaluru"
-                            >
-
-                        </div>
-
-
-                        <!-- COACH -->
-
-                        <div class="form-group">
-
-                            <label
-                                for="coachNumber"
-                            >
-                                Coach Number
-                            </label>
-
-                            <input
-                                type="text"
-                                id="coachNumber"
-                                name="coach_number"
-                                placeholder="Example: S5"
-                            >
-
-                        </div>
-
-                    </div>
+                    <input
+                        type="text"
+                        id="train_number"
+                        name="train_number"
+                        placeholder="Example: 12627"
+                        required
+                    >
 
                 </div>
 
 
+                <div class="form-group">
 
-                <!-- ==============================
-                     AI SECTION
-                =============================== -->
+                    <label for="train_name">
 
-                <div class="form-section">
+                        Train Name
+                        <span class="required">*</span>
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="train_name"
+                        name="train_name"
+                        placeholder="Example: Karnataka Express"
+                        required
+                    >
+
+                </div>
+
+            </div>
 
 
-                    <div class="form-section-title">
+            <!-- LOCATION DETAILS -->
 
-                        <h2>
-                            🤖 AI Complaint Analysis
-                        </h2>
+            <div class="form-row">
 
-                        <p>
-                            Category and priority will
-                            be automatically determined
-                            from your complaint.
-                        </p>
+
+                <div class="form-group">
+
+                    <label for="station">
+
+                        Station
+                        <span class="required">*</span>
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="station"
+                        name="station"
+                        placeholder="Example: Bengaluru"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="coach_number">
+
+                        Coach Number
+                        <span class="required">*</span>
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="coach_number"
+                        name="coach_number"
+                        placeholder="Example: S5"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="form-group">
+
+                <label for="description">
+
+                    Complaint Description
+                    <span class="required">*</span>
+
+                </label>
+
+                <textarea
+                    id="description"
+                    name="description"
+                    placeholder="Describe your complaint clearly. Example: There is no water available in the washroom."
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <!-- IMAGE -->
+
+            <div class="form-group">
+
+                <label>
+
+                    Complaint Picture
+                    <span style="
+                        font-weight: normal;
+                        color: #667085;
+                    ">
+                        (Optional)
+                    </span>
+
+                </label>
+
+
+                <div class="upload-box">
+
+                    <div class="upload-icon">
+                        📷
+                    </div>
+
+                    <strong>
+                        Upload a picture
+                    </strong>
+
+                    <p>
+                        A picture can help the railway department
+                        understand the problem better.
+                    </p>
+
+                    <p>
+                        JPG, JPEG, PNG or WEBP — Maximum 5 MB
+                    </p>
+
+
+                    <div class="file-input">
+
+                        <input
+                            type="file"
+                            id="imageInput"
+                            name="image"
+                            accept="image/jpeg,image/jpg,image/png,image/webp"
+                        >
 
                     </div>
 
 
-                    <div class="ai-info-box">
+                    <!-- IMAGE PREVIEW -->
 
-                        <div class="ai-info-icon">
-                            🤖
-                        </div>
+                    <div
+                        id="imagePreview"
+                        class="image-preview"
+                    ></div>
+
+                </div>
+
+            </div>
 
 
-                        <div class="ai-info-content">
+            <!-- SUBMIT -->
 
-                            <strong>
-                                Automatic AI Classification
-                            </strong>
+            <button
+                type="submit"
+                id="submitComplaintBtn"
+                class="submit-btn"
+            >
+                Submit Complaint
+            </button>
 
-                            <p>
-                                You don't need to select
-                                a category or priority.
-                                Simply describe your
-                                problem clearly and our
-                                AI will analyze it.
+
+        </form>
+
+
+        <!-- NOTE -->
+
+        <div class="note">
+
+            <strong>Note:</strong>
+
+            After submission, you will receive a unique
+            <strong>Complaint ID</strong>.
+
+            You can use it to track your complaint from
+            <strong>My Complaints</strong>.
+
+        </div>
+
+
+    </div>
+
+</main>
+
+
+<!-- ======================================================
+     JAVASCRIPT
+====================================================== -->
+
+<script>
+
+    // =====================================================
+    // LOGIN CHECK
+    // =====================================================
+
+    const token =
+        localStorage.getItem(
+            "access_token"
+        );
+
+
+    if (!token) {
+
+        window.location.href =
+            "login.html";
+
+    }
+
+
+    // =====================================================
+    // DASHBOARD
+    // =====================================================
+
+    function goDashboard() {
+
+        window.location.href =
+            "dashboard.html";
+
+    }
+
+
+    // =====================================================
+    // LOGOUT
+    // =====================================================
+
+    function logout() {
+
+        localStorage.removeItem(
+            "access_token"
+        );
+
+        localStorage.removeItem(
+            "user"
+        );
+
+        window.location.href =
+            "login.html";
+
+    }
+
+
+    // =====================================================
+    // IMAGE PREVIEW
+    // =====================================================
+
+    const imageInput =
+        document.getElementById(
+            "imageInput"
+        );
+
+
+    const imagePreview =
+        document.getElementById(
+            "imagePreview"
+        );
+
+
+    imageInput.addEventListener(
+        "change",
+        function () {
+
+            imagePreview.innerHTML = "";
+
+            imagePreview.style.display =
+                "none";
+
+
+            if (
+                !this.files ||
+                this.files.length === 0
+            ) {
+
+                return;
+
+            }
+
+
+            const file =
+                this.files[0];
+
+
+            // File type check
+
+            const allowedTypes = [
+
+                "image/jpeg",
+                "image/jpg",
+                "image/png",
+                "image/webp"
+
+            ];
+
+
+            if (
+                !allowedTypes.includes(
+                    file.type
+                )
+            ) {
+
+                alert(
+                    "Please select a JPG, JPEG, PNG or WEBP image."
+                );
+
+                this.value = "";
+
+                return;
+
+            }
+
+
+            // File size check
+
+            if (
+                file.size >
+                5 * 1024 * 1024
+            ) {
+
+                alert(
+                    "Image size must be less than 5 MB."
+                );
+
+                this.value = "";
+
+                return;
+
+            }
+
+
+            // Preview
+
+            const reader =
+                new FileReader();
+
+
+            reader.onload =
+                function (event) {
+
+                    imagePreview.innerHTML = `
+
+                        <div style="
+                            background:white;
+                            padding:10px;
+                            border-radius:8px;
+                            border:1px solid #d0d5dd;
+                            display:inline-block;
+                        ">
+
+                            <img
+                                src="${event.target.result}"
+                                alt="Selected complaint picture"
+                                style="
+                                    max-width:300px;
+                                    max-height:220px;
+                                    display:block;
+                                    border-radius:6px;
+                                "
+                            >
+
+                            <p style="
+                                margin:8px 0 0;
+                                font-size:13px;
+                                color:#667085;
+                            ">
+                                ${escapeHTML(file.name)}
                             </p>
 
                         </div>
 
-                    </div>
+                    `;
 
+                    imagePreview.style.display =
+                        "block";
 
-                    <!-- AI RESULTS -->
+                };
 
-                    <div class="ai-result-box">
 
+            reader.readAsDataURL(
+                file
+            );
 
-                        <div class="ai-result">
+        }
+    );
 
-                            <div class="ai-result-label">
-                                Predicted Category
-                            </div>
 
-                            <div
-                                id="aiCategory"
-                                class="ai-result-value ai-pending"
-                            >
-                                Will be detected by AI
-                            </div>
+    // =====================================================
+    // ESCAPE HTML
+    // =====================================================
 
-                        </div>
+    function escapeHTML(
+        value
+    ) {
 
+        const div =
+            document.createElement(
+                "div"
+            );
 
-                        <div class="ai-result">
+        div.textContent =
+            value;
 
-                            <div class="ai-result-label">
-                                Predicted Priority
-                            </div>
+        return div.innerHTML;
 
-                            <div
-                                id="aiPriority"
-                                class="ai-result-value ai-pending"
-                            >
-                                Will be detected by AI
-                            </div>
+    }
 
-                        </div>
+</script>
 
-                    </div>
 
-                </div>
+<!-- ======================================================
+     COMPLAINT JS
+====================================================== -->
 
-
-
-                <!-- ==============================
-                     DESCRIPTION
-                =============================== -->
-
-                <div class="form-section">
-
-
-                    <div class="form-section-title">
-
-                        <h2>
-                            Complaint Details
-                        </h2>
-
-                        <p>
-                            Describe the problem clearly.
-                        </p>
-
-                    </div>
-
-
-                    <div class="form-group full-width">
-
-                        <label
-                            for="description"
-                        >
-
-                            Complaint Description
-
-                            <span class="required">
-                                *
-                            </span>
-
-                        </label>
-
-
-                        <textarea
-                            id="description"
-                            name="description"
-                            rows="7"
-                            placeholder="Example: There is no water available in the washroom of coach S5. Passengers are facing difficulty."
-                            required
-                        ></textarea>
-
-
-                        <div class="form-help">
-
-                            Mention what happened,
-                            where it happened, and
-                            any important details.
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-
-                <!-- ==============================
-                     LOADING
-                =============================== -->
-
-                <div
-                    id="loadingText"
-                    class="loading-text"
-                >
-                    🤖 AI is analyzing your complaint...
-                </div>
-
-
-
-                <!-- ==============================
-                     BUTTONS
-                =============================== -->
-
-                <div class="form-actions">
-
-
-                    <button
-                        type="button"
-                        id="cancelButton"
-                        class="btn btn-cancel"
-                    >
-                        Cancel
-                    </button>
-
-
-                    <button
-                        type="submit"
-                        id="submitButton"
-                        class="btn btn-submit"
-                    >
-                        Submit Complaint
-                    </button>
-
-                </div>
-
-
-            </form>
-
-        </div>
-
-    </main>
-
-
-
-    <!-- ==================================
-         JAVASCRIPT
-    =================================== -->
-
-    <script src="js/api.js"></script>
-
-    <script src="js/complaint.js"></script>
-
-
-    <!-- ==================================
-         PAGE INITIALIZATION
-    =================================== -->
-
-    <script>
-
-        document.addEventListener(
-            "DOMContentLoaded",
-            function () {
-
-
-                // ==============================
-                // CHECK LOGIN
-                // ==============================
-
-                const token =
-                    localStorage.getItem(
-                        "access_token"
-                    );
-
-
-                if (!token) {
-
-                    window.location.href =
-                        "login.html";
-
-                    return;
-
-                }
-
-
-                // ==============================
-                // DISPLAY USER
-                // ==============================
-
-                const userName =
-                    document.getElementById(
-                        "userName"
-                    );
-
-
-                const storedUser =
-                    localStorage.getItem(
-                        "user"
-                    );
-
-
-                if (storedUser) {
-
-                    try {
-
-                        const user =
-                            JSON.parse(
-                                storedUser
-                            );
-
-
-                        if (
-                            user &&
-                            user.name
-                        ) {
-
-                            userName.textContent =
-                                user.name;
-
-                        }
-
-                    }
-
-                    catch (error) {
-
-                        console.error(
-                            "Error reading user:",
-                            error
-                        );
-
-                    }
-
-                }
-
-
-                // ==============================
-                // LOGOUT
-                // ==============================
-
-                const logoutButton =
-                    document.getElementById(
-                        "logoutButton"
-                    );
-
-
-                logoutButton.addEventListener(
-                    "click",
-                    function () {
-
-                        localStorage.removeItem(
-                            "access_token"
-                        );
-
-                        localStorage.removeItem(
-                            "user"
-                        );
-
-                        window.location.href =
-                            "login.html";
-
-                    }
-                );
-
-
-                // ==============================
-                // CANCEL
-                // ==============================
-
-                const cancelButton =
-                    document.getElementById(
-                        "cancelButton"
-                    );
-
-
-                cancelButton.addEventListener(
-                    "click",
-                    function () {
-
-                        window.location.href =
-                            "dashboard.html";
-
-                    }
-                );
-
-
-                // ==============================
-                // DESCRIPTION
-                // ==============================
-
-                const description =
-                    document.getElementById(
-                        "description"
-                    );
-
-
-                const aiCategory =
-                    document.getElementById(
-                        "aiCategory"
-                    );
-
-
-                const aiPriority =
-                    document.getElementById(
-                        "aiPriority"
-                    );
-
-
-                description.addEventListener(
-                    "input",
-                    function () {
-
-                        if (
-                            description.value.trim()
-                            === ""
-                        ) {
-
-                            aiCategory.textContent =
-                                "Will be detected by AI";
-
-                            aiPriority.textContent =
-                                "Will be detected by AI";
-
-                            aiCategory.classList.add(
-                                "ai-pending"
-                            );
-
-                            aiPriority.classList.add(
-                                "ai-pending"
-                            );
-
-                        }
-
-                    }
-                );
-
-
-                // ==============================
-                // DEBUG CHECK
-                // ==============================
-
-                console.log(
-                    "Complaint form:",
-                    document.getElementById(
-                        "complaintForm"
-                    )
-                );
-
-
-                console.log(
-                    "Submit button:",
-                    document.getElementById(
-                        "submitButton"
-                    )
-                );
-
-
-                console.log(
-                    "Description:",
-                    document.getElementById(
-                        "description"
-                    )
-                );
-
-            }
-        );
-
-    </script>
+<script src="js/complaint.js"></script>
 
 
 </body>

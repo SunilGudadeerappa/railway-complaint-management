@@ -1,116 +1,1548 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Login | RailCare AI</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="css/style.css">
+    <title>RailCare AI - Login</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            min-height: 100vh;
+
+            font-family:
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eaf4ff,
+                    #f7fbff
+                );
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 20px;
+
+            color: #172b4d;
+
+        }
+
+
+        /* =================================================
+           BACKGROUND DECORATION
+        ================================================= */
+
+        .circle {
+
+            position: fixed;
+
+            border-radius: 50%;
+
+            z-index: -1;
+
+        }
+
+
+        .circle-one {
+
+            width: 450px;
+            height: 450px;
+
+            top: -220px;
+            left: -150px;
+
+            background:
+                rgba(
+                    23,
+                    105,
+                    224,
+                    .10
+                );
+
+        }
+
+
+        .circle-two {
+
+            width: 500px;
+            height: 500px;
+
+            bottom: -280px;
+            right: -180px;
+
+            background:
+                rgba(
+                    0,
+                    188,
+                    212,
+                    .08
+                );
+
+        }
+
+
+        /* =================================================
+           LOGIN CARD
+        ================================================= */
+
+        .login-card {
+
+            width: 100%;
+
+            max-width: 440px;
+
+            background: white;
+
+            border-radius: 18px;
+
+            padding: 40px;
+
+            box-shadow:
+                0 18px 50px
+                rgba(
+                    18,
+                    59,
+                    112,
+                    .14
+                );
+
+            border:
+                1px solid #e4eaf2;
+
+        }
+
+
+        /* =================================================
+           LOGO
+        ================================================= */
+
+        .logo-section {
+
+            text-align: center;
+
+            margin-bottom: 28px;
+
+        }
+
+
+        .logo {
+
+            width: 72px;
+
+            height: 72px;
+
+            margin: auto;
+
+            border-radius: 18px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #1769e0,
+                    #0b8ed1
+                );
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            font-size: 37px;
+
+            box-shadow:
+                0 8px 22px
+                rgba(
+                    23,
+                    105,
+                    224,
+                    .22
+                );
+
+        }
+
+
+        .logo-section h1 {
+
+            margin:
+                15px 0 5px;
+
+            font-size: 28px;
+
+            color: #123b70;
+
+        }
+
+
+        .logo-section p {
+
+            margin: 0;
+
+            color: #667085;
+
+            font-size: 14px;
+
+        }
+
+
+        /* =================================================
+           MESSAGE
+        ================================================= */
+
+        #message {
+
+            display: none;
+
+            padding: 12px 14px;
+
+            border-radius: 8px;
+
+            margin-bottom: 18px;
+
+            font-size: 13px;
+
+            line-height: 1.4;
+
+        }
+
+
+        .message-error {
+
+            display: block !important;
+
+            background: #fef3f2;
+
+            border:
+                1px solid #fecdca;
+
+            color: #b42318;
+
+        }
+
+
+        .message-success {
+
+            display: block !important;
+
+            background: #ecfdf3;
+
+            border:
+                1px solid #abefc6;
+
+            color: #067647;
+
+        }
+
+
+        /* =================================================
+           FORM
+        ================================================= */
+
+        .form-group {
+
+            margin-bottom: 20px;
+
+        }
+
+
+        label {
+
+            display: block;
+
+            margin-bottom: 7px;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            color: #344054;
+
+        }
+
+
+        .input-wrapper {
+
+            position: relative;
+
+        }
+
+
+        .input-icon {
+
+            position: absolute;
+
+            left: 13px;
+
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            font-size: 17px;
+
+            opacity: .6;
+
+        }
+
+
+        input {
+
+            width: 100%;
+
+            padding:
+                14px
+                42px
+                14px
+                44px;
+
+            border:
+                1px solid #d0d5dd;
+
+            border-radius: 9px;
+
+            outline: none;
+
+            font-size: 14px;
+
+            background: white;
+
+            transition: .2s;
+
+        }
+
+
+        input:focus {
+
+            border-color: #1769e0;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(
+                    23,
+                    105,
+                    224,
+                    .10
+                );
+
+        }
+
+
+        /* =================================================
+           PASSWORD TOGGLE
+        ================================================= */
+
+        .password-toggle {
+
+            position: absolute;
+
+            right: 11px;
+
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            border: none;
+
+            background: transparent;
+
+            cursor: pointer;
+
+            font-size: 16px;
+
+            opacity: .65;
+
+        }
+
+
+        /* =================================================
+           FORGOT PASSWORD
+        ================================================= */
+
+        .forgot-wrapper {
+
+            text-align: right;
+
+            margin-top: -8px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .forgot-link {
+
+            border: none;
+
+            background: transparent;
+
+            color: #1769e0;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            padding: 0;
+
+        }
+
+
+        .forgot-link:hover {
+
+            text-decoration: underline;
+
+        }
+
+
+        /* =================================================
+           LOGIN BUTTON
+        ================================================= */
+
+        .login-btn {
+
+            width: 100%;
+
+            border: none;
+
+            padding: 14px;
+
+            border-radius: 9px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #1769e0,
+                    #0b8ed1
+                );
+
+            color: white;
+
+            font-size: 15px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 7px 18px
+                rgba(
+                    23,
+                    105,
+                    224,
+                    .20
+                );
+
+            transition: .2s;
+
+        }
+
+
+        .login-btn:hover {
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 10px 22px
+                rgba(
+                    23,
+                    105,
+                    224,
+                    .28
+                );
+
+        }
+
+
+        .login-btn:disabled {
+
+            opacity: .6;
+
+            cursor: not-allowed;
+
+            transform: none;
+
+        }
+
+
+        /* =================================================
+           REGISTER
+        ================================================= */
+
+        .register {
+
+            text-align: center;
+
+            margin-top: 22px;
+
+            padding-top: 20px;
+
+            border-top:
+                1px solid #eaecf0;
+
+            color: #667085;
+
+            font-size: 13px;
+
+        }
+
+
+        .register a {
+
+            color: #1769e0;
+
+            font-weight: 700;
+
+            text-decoration: none;
+
+        }
+
+
+        .register a:hover {
+
+            text-decoration: underline;
+
+        }
+
+
+        .security {
+
+            text-align: center;
+
+            margin-top: 18px;
+
+            color: #98a2b3;
+
+            font-size: 11px;
+
+        }
+
+
+        /* =================================================
+           FORGOT PASSWORD MODAL
+        ================================================= */
+
+        .modal {
+
+            display: none;
+
+            position: fixed;
+
+            z-index: 9999;
+
+            left: 0;
+
+            top: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            background:
+                rgba(
+                    0,
+                    0,
+                    0,
+                    .55
+                );
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 20px;
+
+        }
+
+
+        .modal-card {
+
+            width: 100%;
+
+            max-width: 390px;
+
+            background: white;
+
+            border-radius: 15px;
+
+            padding: 30px;
+
+            position: relative;
+
+            box-shadow:
+                0 15px 45px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    .25
+                );
+
+        }
+
+
+        .modal-close {
+
+            position: absolute;
+
+            top: 10px;
+
+            right: 15px;
+
+            border: none;
+
+            background: transparent;
+
+            font-size: 28px;
+
+            color: #667085;
+
+            cursor: pointer;
+
+        }
+
+
+        .modal-icon {
+
+            width: 55px;
+
+            height: 55px;
+
+            margin: 0 auto 15px;
+
+            border-radius: 50%;
+
+            background: #e8f1ff;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            font-size: 26px;
+
+        }
+
+
+        .modal-card h2 {
+
+            text-align: center;
+
+            margin:
+                0 0 7px;
+
+            color: #123b70;
+
+            font-size: 22px;
+
+        }
+
+
+        .modal-description {
+
+            text-align: center;
+
+            color: #667085;
+
+            font-size: 13px;
+
+            line-height: 1.5;
+
+            margin-bottom: 22px;
+
+        }
+
+
+        .modal-label {
+
+            display: block;
+
+            margin-bottom: 7px;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+        }
+
+
+        .modal-input {
+
+            width: 100%;
+
+            padding: 13px;
+
+            border:
+                1px solid #d0d5dd;
+
+            border-radius: 8px;
+
+            outline: none;
+
+            font-size: 14px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .modal-input:focus {
+
+            border-color: #1769e0;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(
+                    23,
+                    105,
+                    224,
+                    .10
+                );
+
+        }
+
+
+        .otp-btn {
+
+            width: 100%;
+
+            border: none;
+
+            padding: 12px;
+
+            border-radius: 8px;
+
+            background: #1769e0;
+
+            color: white;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+        }
+
+
+        .otp-btn:hover {
+
+            background: #1256b8;
+
+        }
+
+
+        .otp-message {
+
+            display: none;
+
+            margin-top: 15px;
+
+            padding: 10px;
+
+            border-radius: 7px;
+
+            background: #fff8e1;
+
+            color: #856404;
+
+            font-size: 12px;
+
+            text-align: center;
+
+        }
+
+
+        /* =================================================
+           RESPONSIVE
+        ================================================= */
+
+        @media (max-width: 500px) {
+
+            .login-card {
+
+                padding: 30px 22px;
+
+            }
+
+            .logo-section h1 {
+
+                font-size: 25px;
+
+            }
+
+        }
+
+    </style>
+
 </head>
 
-<body class="auth-page">
 
-    <header class="navbar">
+<body>
+
+
+<!-- BACKGROUND -->
+
+<div class="circle circle-one"></div>
+
+<div class="circle circle-two"></div>
+
+
+<!-- =====================================================
+     LOGIN CARD
+====================================================== -->
+
+<div class="login-card">
+
+
+    <!-- LOGO -->
+
+    <div class="logo-section">
 
         <div class="logo">
-            🚆 RailCare AI
+            🚆
         </div>
 
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="register.html">Register</a>
-        </nav>
+        <h1>
+            RailCare AI
+        </h1>
 
-    </header>
+        <p>
+            Railway Complaint Management System
+        </p>
+
+    </div>
 
 
-    <main class="auth-container">
+    <!-- MESSAGE -->
 
-        <div class="auth-card">
+    <div id="message"></div>
 
-            <div class="auth-header">
 
-                <div class="auth-icon">
-                    🚆
-                </div>
+    <!-- LOGIN FORM -->
 
-                <h1>Welcome Back</h1>
+    <form id="loginForm">
 
-                <p>
-                    Login to manage your railway complaints.
-                </p>
+
+        <!-- EMAIL -->
+
+        <div class="form-group">
+
+            <label for="email">
+
+                Email Address
+
+            </label>
+
+
+            <div class="input-wrapper">
+
+                <span class="input-icon">
+                    📧
+                </span>
+
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
 
             </div>
 
-
-            <form id="loginForm">
-
-                <div class="form-group">
-
-                    <label for="loginEmail">
-                        Email Address
-                    </label>
-
-                    <input
-                        type="email"
-                        id="loginEmail"
-                        placeholder="Enter your email"
-                        required
-                    >
-
-                </div>
+        </div>
 
 
-                <div class="form-group">
+        <!-- PASSWORD -->
 
-                    <label for="loginPassword">
-                        Password
-                    </label>
+        <div class="form-group">
 
-                    <input
-                        type="password"
-                        id="loginPassword"
-                        placeholder="Enter your password"
-                        required
-                    >
+            <label for="password">
 
-                </div>
+                Password
+
+            </label>
+
+
+            <div class="input-wrapper">
+
+                <span class="input-icon">
+                    🔐
+                </span>
+
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
 
 
                 <button
-                    type="submit"
-                    class="auth-button"
+                    type="button"
+                    class="password-toggle"
+                    id="togglePassword"
                 >
-                    Login
+                    👁️
                 </button>
-
-
-                <div
-                    id="loginMessage"
-                    class="form-message"
-                ></div>
-
-            </form>
-
-
-            <div class="auth-footer">
-
-                Don't have an account?
-
-                <a href="register.html">
-                    Create Account
-                </a>
 
             </div>
 
         </div>
 
-    </main>
+
+        <!-- FORGOT PASSWORD -->
+
+        <div class="forgot-wrapper">
+
+            <button
+                type="button"
+                class="forgot-link"
+                onclick="openForgotPassword()"
+            >
+
+                Forgot Password?
+
+            </button>
+
+        </div>
 
 
-    <script src="js/api.js"></script>
-    <script src="js/auth.js"></script>
+        <!-- LOGIN BUTTON -->
+
+        <button
+            type="submit"
+            class="login-btn"
+            id="loginButton"
+        >
+
+            Sign In
+
+        </button>
+
+
+    </form>
+
+
+    <!-- REGISTER -->
+
+    <div class="register">
+
+        Don't have an account?
+
+        <a href="register.html">
+            Create Account
+        </a>
+
+    </div>
+
+
+    <div class="security">
+
+        🔒 Your login information is securely protected.
+
+    </div>
+
+
+</div>
+
+
+<!-- =====================================================
+     FORGOT PASSWORD POPUP
+====================================================== -->
+
+<div
+    id="forgotModal"
+    class="modal"
+>
+
+
+    <div class="modal-card">
+
+
+        <button
+            class="modal-close"
+            onclick="closeForgotPassword()"
+        >
+            ×
+        </button>
+
+
+        <div class="modal-icon">
+            📱
+        </div>
+
+
+        <h2>
+            Forgot Password?
+        </h2>
+
+
+        <p class="modal-description">
+
+            Enter your registered mobile number
+            to generate an OTP.
+
+        </p>
+
+
+        <label
+            class="modal-label"
+            for="forgotPhone"
+        >
+
+            Mobile Number
+
+        </label>
+
+
+        <input
+            type="tel"
+            id="forgotPhone"
+            class="modal-input"
+            placeholder="Enter your mobile number"
+            maxlength="15"
+        >
+
+
+        <button
+            class="otp-btn"
+            onclick="generateOTP()"
+        >
+
+            Generate OTP
+
+        </button>
+
+
+        <div
+            id="otpMessage"
+            class="otp-message"
+        >
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+====================================================== -->
+
+<script>
+
+const API_URL =
+    "http://127.0.0.1:8000";
+
+
+const loginForm =
+    document.getElementById(
+        "loginForm"
+    );
+
+
+const loginButton =
+    document.getElementById(
+        "loginButton"
+    );
+
+
+const message =
+    document.getElementById(
+        "message"
+    );
+
+
+const passwordInput =
+    document.getElementById(
+        "password"
+    );
+
+
+const togglePassword =
+    document.getElementById(
+        "togglePassword"
+    );
+
+
+// =====================================================
+// PASSWORD SHOW / HIDE
+// =====================================================
+
+togglePassword.addEventListener(
+    "click",
+    function () {
+
+        if (
+            passwordInput.type ===
+            "password"
+        ) {
+
+            passwordInput.type =
+                "text";
+
+            togglePassword.textContent =
+                "🙈";
+
+        }
+        else {
+
+            passwordInput.type =
+                "password";
+
+            togglePassword.textContent =
+                "👁️";
+
+        }
+
+    }
+);
+
+
+// =====================================================
+// LOGIN
+// =====================================================
+
+loginForm.addEventListener(
+    "submit",
+    async function (event) {
+
+        event.preventDefault();
+
+
+        const email =
+            document.getElementById(
+                "email"
+            ).value.trim();
+
+
+        const password =
+            passwordInput.value;
+
+
+        message.className = "";
+
+        message.style.display =
+            "none";
+
+
+        if (
+            !email ||
+            !password
+        ) {
+
+            showMessage(
+                "Please enter your email and password.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        loginButton.disabled =
+            true;
+
+        loginButton.textContent =
+            "Signing in...";
+
+
+        try {
+
+            console.log(
+                "Sending login request..."
+            );
+
+
+            const response =
+                await fetch(
+                    `${API_URL}/auth/login`,
+                    {
+
+                        method: "POST",
+
+                        headers: {
+
+                            "Content-Type":
+                                "application/json",
+
+                            "Accept":
+                                "application/json"
+
+                        },
+
+                        body:
+                            JSON.stringify({
+
+                                email:
+                                    email,
+
+                                password:
+                                    password
+
+                            })
+
+                    }
+                );
+
+
+            console.log(
+                "Login status:",
+                response.status
+            );
+
+
+            const data =
+                await response.json();
+
+
+            console.log(
+                "Login response:",
+                data
+            );
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.detail ||
+                    "Invalid email or password."
+                );
+
+            }
+
+
+            // SAVE TOKEN
+
+            localStorage.setItem(
+                "access_token",
+                data.access_token
+            );
+
+
+            // SAVE USER
+
+            if (data.user) {
+
+                localStorage.setItem(
+                    "user",
+                    JSON.stringify(
+                        data.user
+                    )
+                );
+
+            }
+
+
+            showMessage(
+                "Login successful! Redirecting...",
+                "success"
+            );
+
+
+            // ADMIN / USER
+
+            setTimeout(
+                function () {
+
+                    if (
+                        data.user &&
+                        data.user.role ===
+                        "admin"
+                    ) {
+
+                        window.location.href =
+                            "admin/dashboard.html";
+
+                    }
+                    else {
+
+                        window.location.href =
+                            "dashboard.html";
+
+                    }
+
+                },
+                700
+            );
+
+
+        }
+        catch (error) {
+
+            console.error(
+                "Login error:",
+                error
+            );
+
+
+            showMessage(
+                error.message ||
+                "Unable to connect to server.",
+                "error"
+            );
+
+
+            loginButton.disabled =
+                false;
+
+            loginButton.textContent =
+                "Sign In";
+
+        }
+
+    }
+);
+
+
+// =====================================================
+// SHOW LOGIN MESSAGE
+// =====================================================
+
+function showMessage(
+    text,
+    type
+) {
+
+    message.textContent =
+        text;
+
+
+    message.className =
+        type === "success"
+            ? "message-success"
+            : "message-error";
+
+
+    message.style.display =
+        "block";
+
+}
+
+
+// =====================================================
+// OPEN FORGOT PASSWORD
+// =====================================================
+
+function openForgotPassword() {
+
+    const modal =
+        document.getElementById(
+            "forgotModal"
+        );
+
+
+    const phone =
+        document.getElementById(
+            "forgotPhone"
+        );
+
+
+    const otpMessage =
+        document.getElementById(
+            "otpMessage"
+        );
+
+
+    modal.style.display =
+        "flex";
+
+
+    phone.value = "";
+
+    otpMessage.style.display =
+        "none";
+
+
+    setTimeout(
+        function () {
+
+            phone.focus();
+
+        },
+        100
+    );
+
+}
+
+
+// =====================================================
+// CLOSE FORGOT PASSWORD
+// =====================================================
+
+function closeForgotPassword() {
+
+    document.getElementById(
+        "forgotModal"
+    ).style.display =
+        "none";
+
+}
+
+
+// =====================================================
+// GENERATE OTP
+// =====================================================
+
+function generateOTP() {
+
+    const phone =
+        document.getElementById(
+            "forgotPhone"
+        ).value.trim();
+
+
+    const otpMessage =
+        document.getElementById(
+            "otpMessage"
+        );
+
+
+    if (!phone) {
+
+        otpMessage.textContent =
+            "Please enter your mobile number.";
+
+        otpMessage.style.display =
+            "block";
+
+        return;
+
+    }
+
+
+    // Basic mobile validation
+
+    const phonePattern =
+        /^[0-9+\-\s]{7,15}$/;
+
+
+    if (
+        !phonePattern.test(
+            phone
+        )
+    ) {
+
+        otpMessage.textContent =
+            "Please enter a valid mobile number.";
+
+        otpMessage.style.display =
+            "block";
+
+        return;
+
+    }
+
+
+    /*
+       IMPORTANT:
+
+       This currently only displays the
+       confirmation message.
+
+       It does NOT send a real SMS OTP.
+
+       A backend OTP API must be connected
+       before this becomes a real password
+       recovery system.
+    */
+
+
+    otpMessage.textContent =
+        "OTP generation requested for " +
+        phone +
+        ".";
+
+
+    otpMessage.style.display =
+        "block";
+
+
+    console.log(
+        "Generate OTP requested for:",
+        phone
+    );
+
+}
+
+
+// =====================================================
+// CLOSE MODAL WHEN CLICKING OUTSIDE
+// =====================================================
+
+document
+    .getElementById("forgotModal")
+    .addEventListener(
+        "click",
+        function(event) {
+
+            if (
+                event.target === this
+            ) {
+
+                closeForgotPassword();
+
+            }
+
+        }
+    );
+
+
+// =====================================================
+// ESC KEY CLOSES POPUP
+// =====================================================
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (
+            event.key === "Escape"
+        ) {
+
+            closeForgotPassword();
+
+        }
+
+    }
+);
+
+</script>
+
 
 </body>
+
 </html>

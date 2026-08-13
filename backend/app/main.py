@@ -1,90 +1,248 @@
 import os
 
-from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from sqlalchemy import text
-from sqlalchemy.engine import make_url
+from fastapi.staticfiles import StaticFiles
 
-from app.database.connection import Base, engine
-from app.models.user import User
-from app.models.complaint import Complaint
-from app.routes.auth import router as auth_router
-from app.routes.complaint import router as complaint_router
 
-load_dotenv()
+# ============================================================
+# CREATE FASTAPI APPLICATION
+# ============================================================
 
 app = FastAPI(
-    title="AI-Powered Railway Complaint Management System",
-    description="Railway complaint management backend",
+    title="RailCare AI API",
+    description="AI-Powered Railway Complaint Management System",
     version="1.0.0"
 )
 
+
+# ============================================================
+# CORS
+# ============================================================
+#
+# Your frontend is running on:
+# http://127.0.0.1:5500
+#
+# Your backend is running on:
+# http://127.0.0.1:8000
+#
+# Therefore CORS is required.
+# ============================================================
+
 app.add_middleware(
     CORSMiddleware,
+
     allow_origins=[
         "http://127.0.0.1:5500",
-        "http://localhost:5500"
+        "http://localhost:5500",
+        "http://127.0.0.1:5501",
+        "http://localhost:5501",
     ],
+
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+
+    allow_methods=[
+        "*"
+    ],
+
+    allow_headers=[
+        "*"
+    ],
 )
 
-Base.metadata.create_all(bind=engine)
 
-app.include_router(auth_router)
-app.include_router(complaint_router)
+# ============================================================
+# UPLOAD DIRECTORY
+# ============================================================
+#
+# IMPORTANT:
+#
+# Images uploaded by users will be stored in:
+#
+# backend/uploads/
+#
+# FastAPI will make them available through:
+#
+# http://127.0.0.1:8000/uploads/<filename>
+#
+# ============================================================
 
+BASE_DIR = os.path.dirname(
+    os.path.dirname(
+        os.path.abspath(__file__)
+    )
+)
+
+UPLOAD_DIR = os.path.join(
+    BASE_DIR,
+    "uploads"
+)
+
+
+# Create uploads folder automatically
+if not os.path.exists(UPLOAD_DIR):
+
+    os.makedirs(
+        UPLOAD_DIR,
+        exist_ok=True
+    )
+
+
+# ============================================================
+# MOUNT UPLOADS
+# ============================================================
+#
+# This fixes:
+#
+# GET /uploads/complaint_xxxxx.jpg
+# 404 Not Found
+#
+# ============================================================
+
+app.mount(
+    "/uploads",
+    StaticFiles(
+        directory=UPLOAD_DIR
+    ),
+    name="uploads"
+)
+
+
+# ============================================================
+# IMPORT ROUTERS
+# ============================================================
+
+from app.routes import auth
+from app.routes import complaint
+
+
+# ============================================================
+# AUTH ROUTER
+# ============================================================
+
+app.include_router(
+    auth.router
+)
+
+
+# ============================================================
+# COMPLAINT ROUTER
+# ============================================================
+
+app.include_router(
+    complaint.router
+)
+
+
+# ============================================================
+# ADMIN ROUTER
+# ============================================================
+#
+# Your project has an admin dashboard that uses:
+#
+# GET /admin/complaints
+#
+# Try to load the admin router if it exists.
+#
+# ============================================================
+
+try:
+
+    from app.routes import admin
+
+    app.include_router(
+        admin.router
+    )
+
+    print(
+        "Admin router loaded successfully."
+    )
+
+except ImportError:
+
+    print(
+        "Admin router not found. "
+        "Skipping admin router."
+    )
+
+
+# ============================================================
+# ROOT ROUTE
+# ============================================================
 
 @app.get("/")
-def home():
+def root():
+
     return {
-        "message": "Railway Complaint Management System API is running"
+
+        "message":
+            "RailCare AI API is running",
+
+        "status":
+            "success",
+
+        "version":
+            "1.0.0"
+
     }
 
 
-@app.get("/database-test")
-def database_test():
+# ============================================================
+# HEALTH CHECK
+# ============================================================
+
+@app.get("/health")
+def health_check():
+
+    return {
+
+        "status":
+            "healthy",
+
+        "service":
+            "RailCare AI API"
+
+    }
+
+
+# ============================================================
+# UPLOADS TEST ROUTE
+# ============================================================
+#
+# Open:
+#
+# http://127.0.0.1:8000/uploads
+#
+# StaticFiles normally returns 404 for the directory itself,
+# but this endpoint confirms where your upload folder is.
+#
+# ============================================================
+
+@app.get("/uploads-test")
+def uploads_test():
+
+    files = []
+
     try:
-        with engine.connect() as connection:
-            connection.execute(text("SELECT 1"))
 
-        return {
-            "status": "success",
-            "message": "MySQL database connected successfully"
-        }
+        files = os.listdir(
+            UPLOAD_DIR
+        )
 
-    except Exception as e:
-        return {
-            "status": "error",
-            "message": str(e)
-        }
+    except OSError:
+
+        files = []
 
 
-@app.get("/database-config-test")
-def database_config_test():
-    try:
-        database_url = os.getenv("DATABASE_URL")
+    return {
 
-        if not database_url:
-            return {
-                "status": "error",
-                "message": "DATABASE_URL was not found"
-            }
+        "upload_directory":
+            UPLOAD_DIR,
 
-        url = make_url(database_url)
+        "files":
+            files,
 
-        return {
-            "driver": url.drivername,
-            "username": url.username,
-            "host": url.host,
-            "port": url.port,
-            "database": url.database
-        }
+        "count":
+            len(files)
 
-    except Exception as e:
-        return {
-            "status": "error",
-            "message": str(e)
-        }
+    }

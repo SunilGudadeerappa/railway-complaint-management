@@ -1,592 +1,624 @@
-// ==========================================
-// RAILCARE AI - COMPLAINT SUBMISSION
-// ==========================================
+const API_URL = "http://127.0.0.1:8000";
 
 
-// ==========================================
-// CHECK LOGIN
-// ==========================================
+// =====================================================
+// GET ACCESS TOKEN
+// =====================================================
 
-const token =
-    localStorage.getItem("access_token");
-
-
-if (!token) {
-
-    window.location.href =
-        "login.html";
-
+function getToken() {
+    return localStorage.getItem("access_token");
 }
 
 
-// ==========================================
-// GET ELEMENTS
-// ==========================================
-
-const complaintForm =
-    document.getElementById(
-        "complaintForm"
-    );
-
-
-const submitButton =
-    document.getElementById(
-        "submitButton"
-    );
-
-
-const cancelButton =
-    document.getElementById(
-        "cancelButton"
-    );
-
-
-const loadingText =
-    document.getElementById(
-        "loadingText"
-    );
-
-
-const formMessage =
-    document.getElementById(
-        "formMessage"
-    );
-
-
-const description =
-    document.getElementById(
-        "description"
-    );
-
-
-const aiCategory =
-    document.getElementById(
-        "aiCategory"
-    );
-
-
-const aiPriority =
-    document.getElementById(
-        "aiPriority"
-    );
-
-
-// ==========================================
-// SHOW MESSAGE
-// ==========================================
-
-function showMessage(
-    message,
-    type
-) {
-
-    if (!formMessage) {
-
-        return;
-
-    }
-
-
-    formMessage.textContent =
-        message;
-
-
-    formMessage.className =
-        "";
-
-
-    formMessage.classList.add(
-        type
-    );
-
-
-    formMessage.style.display =
-        "block";
-
-}
-
-
-// ==========================================
-// CLEAR MESSAGE
-// ==========================================
-
-function clearMessage() {
-
-    if (!formMessage) {
-
-        return;
-
-    }
-
-
-    formMessage.textContent =
-        "";
-
-    formMessage.className =
-        "";
-
-    formMessage.style.display =
-        "none";
-
-}
-
-
-// ==========================================
-// GET INPUT VALUE
-// ==========================================
-
-function getValue(id) {
-
-    const element =
-        document.getElementById(id);
-
-
-    if (!element) {
-
-        return null;
-
-    }
-
-
-    const value =
-        element.value.trim();
-
-
-    return value === ""
-        ? null
-        : value;
-
-}
-
-
-// ==========================================
-// DISPLAY AI STATUS
-// ==========================================
-
-function showAIProcessing() {
-
-    if (aiCategory) {
-
-        aiCategory.textContent =
-            "Analyzing...";
-
-        aiCategory.classList.remove(
-            "ai-pending"
-        );
-
-    }
-
-
-    if (aiPriority) {
-
-        aiPriority.textContent =
-            "Analyzing...";
-
-        aiPriority.classList.remove(
-            "ai-pending"
-        );
-
-    }
-
-
-    if (loadingText) {
-
-        loadingText.style.display =
-            "block";
-
-    }
-
-}
-
-
-// ==========================================
-// RESET AI STATUS
-// ==========================================
-
-function resetAIStatus() {
-
-    if (aiCategory) {
-
-        aiCategory.textContent =
-            "Will be detected by AI";
-
-        aiCategory.classList.add(
-            "ai-pending"
-        );
-
-    }
-
-
-    if (aiPriority) {
-
-        aiPriority.textContent =
-            "Will be detected by AI";
-
-        aiPriority.classList.add(
-            "ai-pending"
-        );
-
-    }
-
-
-    if (loadingText) {
-
-        loadingText.style.display =
-            "none";
-
-    }
-
-}
-
-
-// ==========================================
+// =====================================================
 // SUBMIT COMPLAINT
-// ==========================================
+// =====================================================
 
-async function submitComplaint(
-    event
-) {
+async function submitComplaint(event) {
 
     event.preventDefault();
 
+    console.log("Submit complaint started");
 
-    clearMessage();
+
+    // -------------------------------------------------
+    // GET TOKEN
+    // -------------------------------------------------
+
+    const token = getToken();
+
+    if (!token) {
+
+        alert("Please login first.");
+
+        window.location.href =
+            "login.html";
+
+        return;
+    }
 
 
-    // --------------------------------------
-    // CHECK DESCRIPTION
-    // --------------------------------------
+    // -------------------------------------------------
+    // GET FORM ELEMENTS
+    // -------------------------------------------------
 
-    const complaintDescription =
-        getValue(
+    const trainNumber =
+        document.getElementById(
+            "train_number"
+        );
+
+    const trainName =
+        document.getElementById(
+            "train_name"
+        );
+
+    const station =
+        document.getElementById(
+            "station"
+        );
+
+    const coachNumber =
+        document.getElementById(
+            "coach_number"
+        );
+
+    const description =
+        document.getElementById(
             "description"
         );
 
+    const imageInput =
+        document.getElementById(
+            "imageInput"
+        );
 
-    if (
-        !complaintDescription ||
-        complaintDescription.length < 5
-    ) {
 
-        showMessage(
-            "Please enter a detailed complaint description.",
-            "error"
+    // -------------------------------------------------
+    // CHECK ELEMENTS
+    // -------------------------------------------------
+
+    if (!trainNumber ||
+        !trainName ||
+        !station ||
+        !coachNumber ||
+        !description) {
+
+        console.error(
+            "One or more form elements are missing."
+        );
+
+        alert(
+            "Complaint form is not configured correctly."
         );
 
         return;
-
     }
 
 
-    // --------------------------------------
-    // DISABLE BUTTON
-    // --------------------------------------
+    // -------------------------------------------------
+    // GET VALUES
+    // -------------------------------------------------
+
+    const trainNumberValue =
+        trainNumber.value.trim();
+
+    const trainNameValue =
+        trainName.value.trim();
+
+    const stationValue =
+        station.value.trim();
+
+    const coachNumberValue =
+        coachNumber.value.trim();
+
+    const descriptionValue =
+        description.value.trim();
+
+
+    // -------------------------------------------------
+    // VALIDATION
+    // -------------------------------------------------
+
+    if (!trainNumberValue) {
+
+        alert(
+            "Please enter train number."
+        );
+
+        trainNumber.focus();
+
+        return;
+    }
+
+
+    if (!trainNameValue) {
+
+        alert(
+            "Please enter train name."
+        );
+
+        trainName.focus();
+
+        return;
+    }
+
+
+    if (!stationValue) {
+
+        alert(
+            "Please enter station."
+        );
+
+        station.focus();
+
+        return;
+    }
+
+
+    if (!coachNumberValue) {
+
+        alert(
+            "Please enter coach number."
+        );
+
+        coachNumber.focus();
+
+        return;
+    }
+
+
+    if (!descriptionValue) {
+
+        alert(
+            "Please enter complaint description."
+        );
+
+        description.focus();
+
+        return;
+    }
+
+
+    // -------------------------------------------------
+    // BUTTON
+    // -------------------------------------------------
+
+    const submitButton =
+        document.getElementById(
+            "submitComplaintBtn"
+        );
+
 
     if (submitButton) {
 
-        submitButton.disabled =
-            true;
+        submitButton.disabled = true;
 
         submitButton.textContent =
             "Submitting...";
-
     }
 
 
-    showAIProcessing();
-
-
-    // --------------------------------------
-    // PREPARE DATA
-    // --------------------------------------
+    // -------------------------------------------------
+    // COMPLAINT DATA
+    // -------------------------------------------------
 
     const complaintData = {
 
         train_number:
-            getValue(
-                "trainNumber"
-            ),
+            trainNumberValue,
 
         train_name:
-            getValue(
-                "trainName"
-            ),
+            trainNameValue,
 
         station:
-            getValue(
-                "station"
-            ),
+            stationValue,
 
         coach_number:
-            getValue(
-                "coachNumber"
-            ),
-
-        /*
-         * Category is now determined
-         * by the backend AI.
-         */
-        category: null,
-
+            coachNumberValue,
 
         description:
-            getValue("description"),
-
-
-        /*
-         * Priority is now determined
-         * by the backend AI.
-         *
-         * We send medium only because
-         * the current Pydantic schema
-         * expects a value.
-         */
-        priority: "medium"
+            descriptionValue
 
     };
 
 
     console.log(
-        "Submitting complaint:",
+        "Complaint data:",
         complaintData
     );
 
 
     try {
 
-        // ----------------------------------
-        // CHECK TOKEN
-        // ----------------------------------
+        // =================================================
+        // CREATE COMPLAINT
+        // =================================================
 
-        const currentToken =
-            localStorage.getItem(
-                "access_token"
+        const response =
+            await fetch(
+                `${API_URL}/complaints`,
+                {
+
+                    method: "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json",
+
+                        "Accept":
+                            "application/json",
+
+                        "Authorization":
+                            "Bearer " + token
+
+                    },
+
+                    body:
+                        JSON.stringify(
+                            complaintData
+                        )
+                }
             );
 
 
-        if (!currentToken) {
-
-            throw new Error(
-                "Your session has expired. Please login again."
-            );
-
-        }
+        console.log(
+            "Complaint API status:",
+            response.status
+        );
 
 
-        // ----------------------------------
-        // API REQUEST
-        // ----------------------------------
+        // -------------------------------------------------
+        // READ RESPONSE
+        // -------------------------------------------------
 
-        let response;
+        let data = {};
 
+        try {
 
-        /*
-         * If your api.js provides apiRequest(),
-         * use it.
-         */
-
-        if (
-            typeof apiRequest ===
-            "function"
-        ) {
-
-            response =
-                await apiRequest(
-                    "/complaints/",
-                    "POST",
-                    complaintData,
-                    currentToken
-                );
-
-        }
-
-        /*
-         * Otherwise use fetch directly.
-         */
-
-        else {
-
-            response =
-                await fetch(
-                    "http://127.0.0.1:8000/complaints/",
-                    {
-
-                        method: "POST",
-
-                        headers: {
-
-                            "Content-Type":
-                                "application/json",
-
-                            "Accept":
-                                "application/json",
-
-                            "Authorization":
-                                "Bearer " +
-                                currentToken
-
-                        },
-
-                        body:
-                            JSON.stringify(
-                                complaintData
-                            )
-
-                    }
-                );
-
-
-            // --------------------------------
-            // HANDLE HTTP ERROR
-            // --------------------------------
-
-            if (!response.ok) {
-
-                let errorMessage =
-                    "Failed to submit complaint.";
-
-                try {
-
-                    const errorData =
-                        await response.json();
-
-
-                    if (
-                        errorData.detail
-                    ) {
-
-                        errorMessage =
-                            Array.isArray(
-                                errorData.detail
-                            )
-                                ? errorData.detail
-                                    .map(
-                                        item =>
-                                            item.msg
-                                    )
-                                    .join(", ")
-                                : errorData.detail;
-
-                    }
-
-                }
-
-                catch (error) {
-
-                    console.error(
-                        "Could not read error response:",
-                        error
-                    );
-
-                }
-
-
-                if (
-                    response.status ===
-                    401
-                ) {
-
-                    localStorage.removeItem(
-                        "access_token"
-                    );
-
-                    localStorage.removeItem(
-                        "user"
-                    );
-
-                    throw new Error(
-                        "Your session has expired. Please login again."
-                    );
-
-                }
-
-
-                throw new Error(
-                    errorMessage
-                );
-
-            }
-
-
-            response =
+            data =
                 await response.json();
 
         }
+        catch (jsonError) {
 
+            console.error(
+                "Could not read server response:",
+                jsonError
+            );
 
-        // ----------------------------------
-        // API RESULT
-        // ----------------------------------
+        }
+
 
         console.log(
-            "Complaint submitted successfully:",
-            response
+            "Complaint API response:",
+            data
         );
 
 
-        // ----------------------------------
-        // DISPLAY AI RESULTS
-        // ----------------------------------
+        // -------------------------------------------------
+        // API ERROR
+        // -------------------------------------------------
 
-        if (
-            response.category &&
-            aiCategory
-        ) {
+        if (!response.ok) {
 
-            aiCategory.textContent =
-                response.category;
-
-            aiCategory.classList.remove(
-                "ai-pending"
+            throw new Error(
+                data.detail ||
+                "Failed to submit complaint."
             );
-
         }
 
 
+        // =================================================
+        // GET COMPLAINT ID
+        // =================================================
+
+        const complaintId =
+            data.complaint_id;
+
+
+        console.log(
+            "Returned complaint ID:",
+            complaintId
+        );
+
+
+        if (!complaintId) {
+
+            console.error(
+                "Complaint was created but ID was not returned.",
+                data
+            );
+
+            alert(
+                "Complaint created, but complaint ID was not returned."
+            );
+
+            if (submitButton) {
+
+                submitButton.disabled =
+                    false;
+
+                submitButton.textContent =
+                    "Submit Complaint";
+            }
+
+            return;
+        }
+
+
+        // =================================================
+        // DISPLAY AI RESULT
+        // =================================================
+
+        console.log(
+            "AI Category:",
+            data.category
+        );
+
+        console.log(
+            "AI Priority:",
+            data.priority
+        );
+
+        console.log(
+            "Department:",
+            data.department
+        );
+
+
+        // =================================================
+        // UPLOAD IMAGE
+        // =================================================
+
+        let imageUploaded = false;
+
+
         if (
-            response.priority &&
-            aiPriority
+            imageInput &&
+            imageInput.files &&
+            imageInput.files.length > 0
         ) {
 
-            aiPriority.textContent =
-                formatPriority(
-                    response.priority
+            const image =
+                imageInput.files[0];
+
+
+            console.log(
+                "Uploading image:",
+                image.name
+            );
+
+
+            const allowedTypes = [
+
+                "image/jpeg",
+
+                "image/jpg",
+
+                "image/png",
+
+                "image/webp"
+
+            ];
+
+
+            if (
+                !allowedTypes.includes(
+                    image.type
+                )
+            ) {
+
+                alert(
+                    "Complaint created successfully.\n\n" +
+                    "Complaint ID: " +
+                    complaintId +
+                    "\n\n" +
+                    "However, the picture type is not supported."
                 );
 
-            aiPriority.classList.remove(
-                "ai-pending"
-            );
+            }
+            else {
+
+                const formData =
+                    new FormData();
+
+
+                formData.append(
+                    "image",
+                    image
+                );
+
+
+                try {
+
+                    const imageResponse =
+                        await fetch(
+                            `${API_URL}/complaints/${complaintId}/image`,
+                            {
+
+                                method: "POST",
+
+                                headers: {
+
+                                    "Authorization":
+                                        "Bearer " +
+                                        token
+
+                                },
+
+                                body:
+                                    formData
+
+                            }
+                        );
+
+
+                    console.log(
+                        "Image upload status:",
+                        imageResponse.status
+                    );
+
+
+                    let imageData = {};
+
+                    try {
+
+                        imageData =
+                            await imageResponse.json();
+
+                    }
+                    catch {
+
+                        imageData = {};
+                    }
+
+
+                    console.log(
+                        "Image upload response:",
+                        imageData
+                    );
+
+
+                    if (
+                        imageResponse.ok
+                    ) {
+
+                        imageUploaded =
+                            true;
+
+                    }
+                    else {
+
+                        console.error(
+                            "Image upload failed:",
+                            imageData
+                        );
+
+                    }
+
+                }
+                catch (imageError) {
+
+                    console.error(
+                        "Image upload error:",
+                        imageError
+                    );
+
+                }
+
+            }
 
         }
 
 
-        // ----------------------------------
+        // =================================================
         // SUCCESS MESSAGE
-        // ----------------------------------
+        // =================================================
 
-        showMessage(
-            "Complaint submitted successfully!",
-            "success"
-        );
+        let message =
+
+            "Complaint submitted successfully!\n\n" +
+
+            "Complaint ID: " +
+            complaintId +
+            "\n\n" +
+
+            "Category: " +
+            (
+                data.category ||
+                "Not classified"
+            ) +
+            "\n" +
+
+            "Priority: " +
+            (
+                data.priority ||
+                "Medium"
+            ) +
+            "\n" +
+
+            "Department: " +
+            (
+                data.department ||
+                "Not assigned"
+            );
 
 
-        // ----------------------------------
-        // REDIRECT
-        // ----------------------------------
+        if (imageInput &&
+            imageInput.files &&
+            imageInput.files.length > 0) {
+
+            if (imageUploaded) {
+
+                message +=
+                    "\n\n📷 Picture uploaded successfully.";
+
+            }
+            else {
+
+                message +=
+                    "\n\n⚠️ Complaint created, but picture upload failed.";
+
+            }
+
+        }
+
+
+        alert(message);
+
+
+        // =================================================
+        // RESET FORM
+        // =================================================
+
+        const form =
+            document.getElementById(
+                "complaintForm"
+            );
+
+
+        if (form) {
+
+            form.reset();
+
+        }
+
+
+        // Clear image preview if present
+
+        const preview =
+            document.getElementById(
+                "imagePreview"
+            );
+
+
+        if (preview) {
+
+            preview.innerHTML = "";
+
+            preview.style.display =
+                "none";
+
+        }
+
+
+        // =================================================
+        // REDIRECT TO MY COMPLAINTS
+        // =================================================
 
         setTimeout(
-            function() {
+            function () {
 
                 window.location.href =
-                    "dashboard.html";
+                    "my-complaints.html";
 
             },
-            1500
+            1000
         );
 
 
     }
-
     catch (error) {
 
         console.error(
@@ -595,19 +627,11 @@ async function submitComplaint(
         );
 
 
-        resetAIStatus();
-
-
-        showMessage(
+        alert(
             error.message ||
-            "Unable to submit complaint. Please try again.",
-            "error"
+            "Failed to submit complaint."
         );
 
-
-        // ----------------------------------
-        // ENABLE BUTTON
-        // ----------------------------------
 
         if (submitButton) {
 
@@ -616,7 +640,6 @@ async function submitComplaint(
 
             submitButton.textContent =
                 "Submit Complaint";
-
         }
 
     }
@@ -624,104 +647,211 @@ async function submitComplaint(
 }
 
 
-// ==========================================
-// FORMAT PRIORITY
-// ==========================================
+// =====================================================
+// IMAGE PREVIEW
+// =====================================================
 
-function formatPriority(
-    priority
+function previewImage() {
+
+    const input =
+        document.getElementById(
+            "imageInput"
+        );
+
+
+    const preview =
+        document.getElementById(
+            "imagePreview"
+        );
+
+
+    if (!input ||
+        !preview) {
+
+        return;
+    }
+
+
+    preview.innerHTML = "";
+
+
+    if (
+        !input.files ||
+        input.files.length === 0
+    ) {
+
+        preview.style.display =
+            "none";
+
+        return;
+    }
+
+
+    const file =
+        input.files[0];
+
+
+    // Check file type
+
+    if (
+        !file.type.startsWith(
+            "image/"
+        )
+    ) {
+
+        alert(
+            "Please select an image file."
+        );
+
+        input.value = "";
+
+        preview.style.display =
+            "none";
+
+        return;
+    }
+
+
+    // Maximum 5 MB
+
+    if (
+        file.size >
+        5 * 1024 * 1024
+    ) {
+
+        alert(
+            "Image size must be less than 5 MB."
+        );
+
+        input.value = "";
+
+        preview.style.display =
+            "none";
+
+        return;
+    }
+
+
+    const reader =
+        new FileReader();
+
+
+    reader.onload =
+        function (event) {
+
+            preview.innerHTML = `
+
+                <div style="
+                    margin-top:15px;
+                    padding:10px;
+                    border:1px solid #ddd;
+                    border-radius:8px;
+                ">
+
+                    <p style="
+                        margin:0 0 8px;
+                        font-weight:bold;
+                    ">
+                        Selected Picture
+                    </p>
+
+                    <img
+                        src="${event.target.result}"
+                        alt="Complaint preview"
+                        style="
+                            max-width:300px;
+                            max-height:220px;
+                            border-radius:8px;
+                            object-fit:contain;
+                        "
+                    >
+
+                    <p style="
+                        margin:8px 0 0;
+                        font-size:13px;
+                        color:#666;
+                    ">
+                        ${escapeHTML(file.name)}
+                    </p>
+
+                </div>
+
+            `;
+
+            preview.style.display =
+                "block";
+
+        };
+
+
+    reader.readAsDataURL(
+        file
+    );
+
+}
+
+
+// =====================================================
+// ESCAPE HTML
+// =====================================================
+
+function escapeHTML(
+    value
 ) {
 
-    if (!priority) {
+    const div =
+        document.createElement(
+            "div"
+        );
 
-        return "";
+
+    div.textContent =
+        value;
+
+
+    return div.innerHTML;
+
+}
+
+
+// =====================================================
+// CONNECT FORM
+// =====================================================
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        const form =
+            document.getElementById(
+                "complaintForm"
+            );
+
+
+        if (form) {
+
+            form.addEventListener(
+                "submit",
+                submitComplaint
+            );
+
+        }
+
+
+        const imageInput =
+            document.getElementById(
+                "imageInput"
+            );
+
+
+        if (imageInput) {
+
+            imageInput.addEventListener(
+                "change",
+                previewImage
+            );
+
+        }
 
     }
-
-
-    return priority
-        .charAt(0)
-        .toUpperCase()
-        +
-        priority.slice(1)
-            .toLowerCase();
-
-}
-
-
-// ==========================================
-// FORM SUBMIT EVENT
-// ==========================================
-
-if (complaintForm) {
-
-    complaintForm.addEventListener(
-        "submit",
-        submitComplaint
-    );
-
-}
-
-else {
-
-    console.error(
-        "Complaint form #complaintForm was not found."
-    );
-
-}
-
-
-// ==========================================
-// CANCEL BUTTON
-// ==========================================
-
-if (cancelButton) {
-
-    cancelButton.addEventListener(
-        "click",
-        function() {
-
-            window.location.href =
-                "dashboard.html";
-
-        }
-    );
-
-}
-
-
-// ==========================================
-// LIVE AI MESSAGE
-// ==========================================
-
-if (description) {
-
-    description.addEventListener(
-        "input",
-        function() {
-
-            clearMessage();
-
-
-            if (
-                description.value.trim()
-                === ""
-            ) {
-
-                resetAIStatus();
-
-            }
-
-        }
-    );
-
-}
-
-
-// ==========================================
-// PAGE LOAD
-// ==========================================
-
-console.log(
-    "RailCare AI complaint module loaded."
 );

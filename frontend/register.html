@@ -1,170 +1,1316 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Create Account | RailCare AI</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="css/style.css">
+    <title>RailCare AI - Create Account</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            min-height: 100vh;
+
+            font-family:
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eaf4ff,
+                    #f7fbff
+                );
+
+            color: #172b4d;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 25px;
+
+        }
+
+
+        /* =================================================
+           BACKGROUND
+        ================================================= */
+
+        .background-circle {
+
+            position: fixed;
+
+            border-radius: 50%;
+
+            z-index: -1;
+
+        }
+
+
+        .circle-one {
+
+            width: 350px;
+
+            height: 350px;
+
+            background:
+                rgba(
+                    23,
+                    105,
+                    224,
+                    .10
+                );
+
+            top: -150px;
+
+            left: -100px;
+
+        }
+
+
+        .circle-two {
+
+            width: 400px;
+
+            height: 400px;
+
+            background:
+                rgba(
+                    0,
+                    188,
+                    212,
+                    .08
+                );
+
+            bottom: -200px;
+
+            right: -120px;
+
+        }
+
+
+        /* =================================================
+           MAIN CARD
+        ================================================= */
+
+        .register-card {
+
+            width: 100%;
+
+            max-width: 500px;
+
+            background: white;
+
+            border-radius: 18px;
+
+            padding: 38px;
+
+            box-shadow:
+                0 15px 45px
+                rgba(
+                    18,
+                    59,
+                    112,
+                    .12
+                );
+
+            border:
+                1px solid #e4eaf2;
+
+        }
+
+
+        /* =================================================
+           HEADER
+        ================================================= */
+
+        .header {
+
+            text-align: center;
+
+            margin-bottom: 28px;
+
+        }
+
+
+        .logo {
+
+            width: 68px;
+
+            height: 68px;
+
+            margin: auto;
+
+            border-radius: 18px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #1769e0,
+                    #0b8ed1
+                );
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            font-size: 34px;
+
+            box-shadow:
+                0 8px 20px
+                rgba(
+                    23,
+                    105,
+                    224,
+                    .22
+                );
+
+        }
+
+
+        .header h1 {
+
+            margin:
+                16px 0 5px;
+
+            font-size: 28px;
+
+            color: #123b70;
+
+        }
+
+
+        .header p {
+
+            margin: 0;
+
+            color: #667085;
+
+            font-size: 14px;
+
+        }
+
+
+        /* =================================================
+           MESSAGE
+        ================================================= */
+
+        #message {
+
+            display: none;
+
+            padding: 12px 14px;
+
+            border-radius: 8px;
+
+            margin-bottom: 18px;
+
+            font-size: 13px;
+
+            line-height: 1.4;
+
+        }
+
+
+        .message-error {
+
+            display: block !important;
+
+            background: #fef3f2;
+
+            color: #b42318;
+
+            border:
+                1px solid #fecdca;
+
+        }
+
+
+        .message-success {
+
+            display: block !important;
+
+            background: #ecfdf3;
+
+            color: #067647;
+
+            border:
+                1px solid #abefc6;
+
+        }
+
+
+        /* =================================================
+           FORM
+        ================================================= */
+
+        .form-row {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 15px;
+
+        }
+
+
+        .form-group {
+
+            margin-bottom: 18px;
+
+        }
+
+
+        label {
+
+            display: block;
+
+            margin-bottom: 7px;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            color: #344054;
+
+        }
+
+
+        .required {
+
+            color: #d92d20;
+
+        }
+
+
+        .input-wrapper {
+
+            position: relative;
+
+        }
+
+
+        .input-icon {
+
+            position: absolute;
+
+            left: 13px;
+
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            font-size: 16px;
+
+            opacity: .6;
+
+        }
+
+
+        input {
+
+            width: 100%;
+
+            padding:
+                13px
+                13px
+                13px
+                43px;
+
+            border:
+                1px solid #d0d5dd;
+
+            border-radius: 9px;
+
+            outline: none;
+
+            font-size: 14px;
+
+            background: #fff;
+
+            transition: .2s;
+
+        }
+
+
+        input:focus {
+
+            border-color: #1769e0;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(
+                    23,
+                    105,
+                    224,
+                    .10
+                );
+
+        }
+
+
+        /* =================================================
+           PASSWORD
+        ================================================= */
+
+        .password-toggle {
+
+            position: absolute;
+
+            right: 10px;
+
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            border: none;
+
+            background: transparent;
+
+            cursor: pointer;
+
+            font-size: 16px;
+
+            opacity: .65;
+
+        }
+
+
+        /* =================================================
+           PASSWORD HINT
+        ================================================= */
+
+        .password-hint {
+
+            margin-top: 6px;
+
+            font-size: 11px;
+
+            color: #98a2b3;
+
+        }
+
+
+        /* =================================================
+           BUTTON
+        ================================================= */
+
+        .register-btn {
+
+            width: 100%;
+
+            border: none;
+
+            padding: 14px;
+
+            border-radius: 9px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #1769e0,
+                    #0b8ed1
+                );
+
+            color: white;
+
+            font-size: 15px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            margin-top: 5px;
+
+            box-shadow:
+                0 7px 18px
+                rgba(
+                    23,
+                    105,
+                    224,
+                    .20
+                );
+
+            transition: .2s;
+
+        }
+
+
+        .register-btn:hover {
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 10px 22px
+                rgba(
+                    23,
+                    105,
+                    224,
+                    .28
+                );
+
+        }
+
+
+        .register-btn:disabled {
+
+            opacity: .6;
+
+            cursor: not-allowed;
+
+            transform: none;
+
+        }
+
+
+        /* =================================================
+           LOGIN LINK
+        ================================================= */
+
+        .login-link {
+
+            text-align: center;
+
+            margin-top: 22px;
+
+            padding-top: 20px;
+
+            border-top:
+                1px solid #eaecf0;
+
+            color: #667085;
+
+            font-size: 13px;
+
+        }
+
+
+        .login-link a {
+
+            color: #1769e0;
+
+            font-weight: 700;
+
+            text-decoration: none;
+
+        }
+
+
+        .login-link a:hover {
+
+            text-decoration: underline;
+
+        }
+
+
+        /* =================================================
+           FOOTER
+        ================================================= */
+
+        .footer {
+
+            text-align: center;
+
+            margin-top: 18px;
+
+            color: #98a2b3;
+
+            font-size: 11px;
+
+        }
+
+
+        /* =================================================
+           RESPONSIVE
+        ================================================= */
+
+        @media (max-width: 550px) {
+
+            body {
+
+                padding: 15px;
+
+            }
+
+
+            .register-card {
+
+                padding: 28px 22px;
+
+            }
+
+
+            .form-row {
+
+                grid-template-columns:
+                    1fr;
+
+                gap: 0;
+
+            }
+
+
+            .header h1 {
+
+                font-size: 25px;
+
+            }
+
+        }
+
+    </style>
+
 </head>
 
-<body class="auth-page">
 
-    <!-- Navigation -->
-    <header class="navbar">
+<body>
+
+
+<!-- =====================================================
+     BACKGROUND DECORATION
+====================================================== -->
+
+<div
+    class="background-circle circle-one">
+</div>
+
+
+<div
+    class="background-circle circle-two">
+</div>
+
+
+<!-- =====================================================
+     REGISTER CARD
+====================================================== -->
+
+<div class="register-card">
+
+
+    <!-- HEADER -->
+
+    <div class="header">
 
         <div class="logo">
-            🚆 RailCare AI
+
+            🚆
+
         </div>
 
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="login.html">Login</a>
-        </nav>
 
-    </header>
+        <h1>
 
+            Create Your Account
 
-    <!-- Register Section -->
-    <main class="auth-container">
-
-        <div class="auth-card">
-
-            <div class="auth-header">
-
-                <div class="auth-icon">
-                    🚆
-                </div>
-
-                <h1>Create Your Account</h1>
-
-                <p>
-                    Register to report and track railway complaints.
-                </p>
-
-            </div>
+        </h1>
 
 
-            <form id="registerForm">
+        <p>
 
-                <!-- Name -->
-                <div class="form-group">
+            Join RailCare AI and manage your railway complaints
 
-                    <label for="name">
-                        Full Name
-                    </label>
+        </p>
+
+    </div>
+
+
+    <!-- MESSAGE -->
+
+    <div id="message"></div>
+
+
+    <!-- FORM -->
+
+    <form id="registerForm">
+
+
+        <!-- NAME + PHONE -->
+
+        <div class="form-row">
+
+
+            <div class="form-group">
+
+                <label for="name">
+
+                    Full Name
+                    <span class="required">*</span>
+
+                </label>
+
+
+                <div class="input-wrapper">
+
+                    <span class="input-icon">
+                        👤
+                    </span>
+
 
                     <input
                         type="text"
                         id="name"
-                        placeholder="Enter your full name"
+                        name="name"
+                        placeholder="Your full name"
+                        autocomplete="name"
                         required
                     >
 
                 </div>
 
-
-                <!-- Email -->
-                <div class="form-group">
-
-                    <label for="email">
-                        Email Address
-                    </label>
-
-                    <input
-                        type="email"
-                        id="email"
-                        placeholder="Enter your email"
-                        required
-                    >
-
-                </div>
+            </div>
 
 
-                <!-- Phone -->
-                <div class="form-group">
+            <div class="form-group">
 
-                    <label for="phone">
-                        Phone Number
-                    </label>
+                <label for="phone">
+
+                    Mobile Number
+                    <span class="required">*</span>
+
+                </label>
+
+
+                <div class="input-wrapper">
+
+                    <span class="input-icon">
+                        📱
+                    </span>
+
 
                     <input
                         type="tel"
                         id="phone"
-                        placeholder="Enter your phone number"
-                    >
-
-                </div>
-
-
-                <!-- Password -->
-                <div class="form-group">
-
-                    <label for="password">
-                        Password
-                    </label>
-
-                    <input
-                        type="password"
-                        id="password"
-                        placeholder="Create a password"
+                        name="phone"
+                        placeholder="Mobile number"
+                        autocomplete="tel"
+                        maxlength="15"
                         required
                     >
 
                 </div>
-
-
-                <!-- Confirm Password -->
-                <div class="form-group">
-
-                    <label for="confirmPassword">
-                        Confirm Password
-                    </label>
-
-                    <input
-                        type="password"
-                        id="confirmPassword"
-                        placeholder="Confirm your password"
-                        required
-                    >
-
-                </div>
-
-
-                <button
-                    type="submit"
-                    class="auth-button"
-                >
-                    Create Account
-                </button>
-
-
-                <div
-                    id="registerMessage"
-                    class="form-message"
-                ></div>
-
-            </form>
-
-
-            <div class="auth-footer">
-
-                Already have an account?
-
-                <a href="login.html">
-                    Login
-                </a>
 
             </div>
 
         </div>
 
-    </main>
+
+        <!-- EMAIL -->
+
+        <div class="form-group">
+
+            <label for="email">
+
+                Email Address
+                <span class="required">*</span>
+
+            </label>
 
 
-    <script src="js/api.js"></script>
-    <script src="js/auth.js"></script>
+            <div class="input-wrapper">
+
+                <span class="input-icon">
+                    📧
+                </span>
+
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- PASSWORD -->
+
+        <div class="form-group">
+
+            <label for="password">
+
+                Password
+                <span class="required">*</span>
+
+            </label>
+
+
+            <div class="input-wrapper">
+
+                <span class="input-icon">
+                    🔐
+                </span>
+
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Create a password"
+                    autocomplete="new-password"
+                    minlength="6"
+                    required
+                >
+
+
+                <button
+                    type="button"
+                    class="password-toggle"
+                    id="togglePassword"
+                >
+                    👁️
+                </button>
+
+            </div>
+
+
+            <div class="password-hint">
+
+                Use at least 6 characters.
+
+            </div>
+
+        </div>
+
+
+        <!-- CONFIRM PASSWORD -->
+
+        <div class="form-group">
+
+            <label for="confirmPassword">
+
+                Confirm Password
+                <span class="required">*</span>
+
+            </label>
+
+
+            <div class="input-wrapper">
+
+                <span class="input-icon">
+                    🔒
+                </span>
+
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Re-enter your password"
+                    autocomplete="new-password"
+                    required
+                >
+
+
+                <button
+                    type="button"
+                    class="password-toggle"
+                    id="toggleConfirmPassword"
+                >
+                    👁️
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- BUTTON -->
+
+        <button
+            type="submit"
+            class="register-btn"
+            id="registerButton"
+        >
+
+            Create Account
+
+        </button>
+
+
+    </form>
+
+
+    <!-- LOGIN -->
+
+    <div class="login-link">
+
+        Already have an account?
+
+        <a href="login.html">
+
+            Sign in
+
+        </a>
+
+    </div>
+
+
+    <div class="footer">
+
+        🔒 Your information is securely stored.
+
+    </div>
+
+
+</div>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+====================================================== -->
+
+<script>
+
+const API_URL =
+    "http://127.0.0.1:8000";
+
+
+const form =
+    document.getElementById(
+        "registerForm"
+    );
+
+
+const button =
+    document.getElementById(
+        "registerButton"
+    );
+
+
+const message =
+    document.getElementById(
+        "message"
+    );
+
+
+const password =
+    document.getElementById(
+        "password"
+    );
+
+
+const confirmPassword =
+    document.getElementById(
+        "confirmPassword"
+    );
+
+
+const togglePassword =
+    document.getElementById(
+        "togglePassword"
+    );
+
+
+const toggleConfirmPassword =
+    document.getElementById(
+        "toggleConfirmPassword"
+    );
+
+
+// =====================================================
+// PASSWORD SHOW/HIDE
+// =====================================================
+
+togglePassword.addEventListener(
+    "click",
+    function () {
+
+        if (
+            password.type ===
+            "password"
+        ) {
+
+            password.type =
+                "text";
+
+            togglePassword.textContent =
+                "🙈";
+
+        }
+        else {
+
+            password.type =
+                "password";
+
+            togglePassword.textContent =
+                "👁️";
+
+        }
+
+    }
+);
+
+
+// =====================================================
+// CONFIRM PASSWORD SHOW/HIDE
+// =====================================================
+
+toggleConfirmPassword.addEventListener(
+    "click",
+    function () {
+
+        if (
+            confirmPassword.type ===
+            "password"
+        ) {
+
+            confirmPassword.type =
+                "text";
+
+            toggleConfirmPassword.textContent =
+                "🙈";
+
+        }
+        else {
+
+            confirmPassword.type =
+                "password";
+
+            toggleConfirmPassword.textContent =
+                "👁️";
+
+        }
+
+    }
+);
+
+
+// =====================================================
+// REGISTER
+// =====================================================
+
+form.addEventListener(
+    "submit",
+    async function (event) {
+
+        event.preventDefault();
+
+
+        // Clear message
+
+        message.className = "";
+
+        message.style.display =
+            "none";
+
+
+        // Get values
+
+        const name =
+            document.getElementById(
+                "name"
+            ).value.trim();
+
+
+        const email =
+            document.getElementById(
+                "email"
+            ).value.trim();
+
+
+        const phone =
+            document.getElementById(
+                "phone"
+            ).value.trim();
+
+
+        const passwordValue =
+            password.value;
+
+
+        const confirmValue =
+            confirmPassword.value;
+
+
+        // =================================================
+        // VALIDATION
+        // =================================================
+
+        if (
+            !name ||
+            !email ||
+            !phone ||
+            !passwordValue ||
+            !confirmValue
+        ) {
+
+            showMessage(
+                "Please fill in all required fields.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        if (
+            passwordValue.length < 6
+        ) {
+
+            showMessage(
+                "Password must contain at least 6 characters.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        if (
+            passwordValue !==
+            confirmValue
+        ) {
+
+            showMessage(
+                "Passwords do not match.",
+                "error"
+            );
+
+            confirmPassword.focus();
+
+            return;
+
+        }
+
+
+        // =================================================
+        // PHONE VALIDATION
+        // =================================================
+
+        const phonePattern =
+            /^[0-9+\-\s]{7,15}$/;
+
+
+        if (
+            !phonePattern.test(
+                phone
+            )
+        ) {
+
+            showMessage(
+                "Please enter a valid mobile number.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        // =================================================
+        // BUTTON LOADING
+        // =================================================
+
+        button.disabled =
+            true;
+
+        button.textContent =
+            "Creating Account...";
+
+
+        console.log(
+            "Registration started"
+        );
+
+
+        try {
+
+            // =================================================
+            // API REQUEST
+            // =================================================
+
+            const response =
+                await fetch(
+                    `${API_URL}/auth/register`,
+                    {
+
+                        method: "POST",
+
+                        headers: {
+
+                            "Content-Type":
+                                "application/json",
+
+                            "Accept":
+                                "application/json"
+
+                        },
+
+                        body:
+                            JSON.stringify({
+
+                                name:
+                                    name,
+
+                                email:
+                                    email,
+
+                                phone:
+                                    phone,
+
+                                password:
+                                    passwordValue
+
+                            })
+
+                    }
+                );
+
+
+            console.log(
+                "Registration status:",
+                response.status
+            );
+
+
+            const data =
+                await response.json();
+
+
+            console.log(
+                "Registration response:",
+                data
+            );
+
+
+            // =================================================
+            // ERROR
+            // =================================================
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.detail ||
+                    "Unable to create account."
+                );
+
+            }
+
+
+            // =================================================
+            // SUCCESS
+            // =================================================
+
+            showMessage(
+                "Account created successfully! Redirecting to login...",
+                "success"
+            );
+
+
+            console.log(
+                "Account created:",
+                data
+            );
+
+
+            // Redirect
+
+            setTimeout(
+                function () {
+
+                    window.location.href =
+                        "login.html";
+
+                },
+                1500
+            );
+
+
+        }
+        catch (error) {
+
+            console.error(
+                "Registration error:",
+                error
+            );
+
+
+            showMessage(
+                error.message ||
+                "Unable to connect to server.",
+                "error"
+            );
+
+
+            button.disabled =
+                false;
+
+            button.textContent =
+                "Create Account";
+
+        }
+
+    }
+);
+
+
+// =====================================================
+// SHOW MESSAGE
+// =====================================================
+
+function showMessage(
+    text,
+    type
+) {
+
+    message.textContent =
+        text;
+
+
+    if (
+        type === "success"
+    ) {
+
+        message.className =
+            "message-success";
+
+    }
+    else {
+
+        message.className =
+            "message-error";
+
+    }
+
+
+    message.style.display =
+        "block";
+
+}
+
+</script>
+
 
 </body>
+
 </html>

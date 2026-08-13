@@ -2,468 +2,2446 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Passenger Dashboard | RailCare AI</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="css/style.css">
+    <title>RailCare AI - Dashboard</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background: #f4f7fb;
+
+            color: #172b4d;
+
+        }
+
+
+        /* =================================================
+           LAYOUT
+        ================================================= */
+
+        .layout {
+
+            display: flex;
+
+            min-height: 100vh;
+
+        }
+
+
+        /* =================================================
+           SIDEBAR
+        ================================================= */
+
+        .sidebar {
+
+            width: 245px;
+
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #123b70,
+                    #0b2d56
+                );
+
+            color: white;
+
+            position: fixed;
+
+            left: 0;
+
+            top: 0;
+
+            bottom: 0;
+
+            display: flex;
+
+            flex-direction: column;
+
+            z-index: 1000;
+
+        }
+
+
+        /* LOGO */
+
+        .sidebar-logo {
+
+            padding: 25px 20px;
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,.12);
+
+        }
+
+
+        .sidebar-logo h2 {
+
+            margin: 0;
+
+            font-size: 21px;
+
+        }
+
+
+        .sidebar-logo p {
+
+            margin: 5px 0 0;
+
+            font-size: 11px;
+
+            color:
+                rgba(255,255,255,.7);
+
+        }
+
+
+        /* MENU */
+
+        .sidebar-menu {
+
+            padding: 20px 12px;
+
+            flex: 1;
+
+        }
+
+
+        .menu-item {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            padding: 13px 15px;
+
+            margin-bottom: 7px;
+
+            border-radius: 8px;
+
+            color:
+                rgba(255,255,255,.82);
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            cursor: pointer;
+
+            transition: .2s;
+
+        }
+
+
+        .menu-item:hover {
+
+            background:
+                rgba(255,255,255,.10);
+
+            color: white;
+
+        }
+
+
+        .menu-item.active {
+
+            background: white;
+
+            color: #123b70;
+
+            font-weight: bold;
+
+        }
+
+
+        .menu-icon {
+
+            width: 25px;
+
+            text-align: center;
+
+            font-size: 17px;
+
+        }
+
+
+        /* SIDEBAR USER */
+
+        .sidebar-user {
+
+            padding: 15px;
+
+            border-top:
+                1px solid
+                rgba(255,255,255,.12);
+
+        }
+
+
+        .sidebar-user-small {
+
+            font-size: 11px;
+
+            color:
+                rgba(255,255,255,.6);
+
+            margin-bottom: 4px;
+
+        }
+
+
+        .sidebar-user-name {
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+
+            white-space: nowrap;
+
+        }
+
+
+        /* =================================================
+           MAIN AREA
+        ================================================= */
+
+        .main {
+
+            margin-left: 245px;
+
+            width:
+                calc(100% - 245px);
+
+            min-height: 100vh;
+
+        }
+
+
+        /* =================================================
+           TOP BAR
+        ================================================= */
+
+        .topbar {
+
+            height: 72px;
+
+            background: white;
+
+            border-bottom:
+                1px solid #eaecf0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 30px;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+
+        }
+
+
+        .page-title {
+
+            font-size: 19px;
+
+            font-weight: bold;
+
+            color: #123b70;
+
+        }
+
+
+        .top-actions {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+        }
+
+
+        .submit-top-btn {
+
+            border: none;
+
+            background: #1769e0;
+
+            color: white;
+
+            padding: 10px 17px;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+
+            font-weight: bold;
+
+            font-size: 13px;
+
+        }
+
+
+        .submit-top-btn:hover {
+
+            background: #1256b8;
+
+        }
+
+
+        .logout-btn {
+
+            border: none;
+
+            background: #dc3545;
+
+            color: white;
+
+            padding: 10px 17px;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+
+            font-weight: bold;
+
+            font-size: 13px;
+
+        }
+
+
+        .logout-btn:hover {
+
+            background: #bb2d3b;
+
+        }
+
+
+        /* =================================================
+           CONTENT
+        ================================================= */
+
+        .content {
+
+            padding: 30px;
+
+        }
+
+
+        .welcome {
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .welcome h1 {
+
+            margin: 0;
+
+            font-size: 27px;
+
+            color: #123b70;
+
+        }
+
+
+        .welcome p {
+
+            margin: 8px 0 0;
+
+            color: #667085;
+
+            font-size: 14px;
+
+        }
+
+
+        /* =================================================
+           STAT CARDS
+        ================================================= */
+
+        .stats {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .stat-card {
+
+            background: white;
+
+            border-radius: 12px;
+
+            padding: 21px;
+
+            border:
+                1px solid #eaecf0;
+
+            box-shadow:
+                0 3px 12px
+                rgba(0,0,0,.04);
+
+        }
+
+
+        .stat-icon {
+
+            font-size: 24px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .stat-title {
+
+            color: #667085;
+
+            font-size: 12px;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .stat-number {
+
+            font-size: 27px;
+
+            font-weight: bold;
+
+            color: #123b70;
+
+        }
+
+
+        /* =================================================
+           RECENT COMPLAINTS
+        ================================================= */
+
+        .section {
+
+            background: white;
+
+            border-radius: 12px;
+
+            padding: 23px;
+
+            border:
+                1px solid #eaecf0;
+
+            box-shadow:
+                0 3px 12px
+                rgba(0,0,0,.04);
+
+        }
+
+
+        .section-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .section-header h2 {
+
+            margin: 0;
+
+            font-size: 19px;
+
+            color: #123b70;
+
+        }
+
+
+        .view-btn {
+
+            border: none;
+
+            background: #1769e0;
+
+            color: white;
+
+            padding: 8px 13px;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            font-size: 12px;
+
+            font-weight: bold;
+
+        }
+
+
+        /* COMPLAINT */
+
+        .complaint {
+
+            border:
+                1px solid #eaecf0;
+
+            border-radius: 9px;
+
+            padding: 17px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .complaint:last-child {
+
+            margin-bottom: 0;
+
+        }
+
+
+        .complaint-top {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .complaint-id {
+
+            color: #123b70;
+
+            font-weight: bold;
+
+            font-size: 14px;
+
+        }
+
+
+        .status {
+
+            padding: 5px 10px;
+
+            border-radius: 20px;
+
+            font-size: 10px;
+
+            font-weight: bold;
+
+            text-transform: uppercase;
+
+        }
+
+
+        .status-submitted {
+
+            background: #fff3cd;
+
+            color: #856404;
+
+        }
+
+
+        .status-assigned {
+
+            background: #cfe2ff;
+
+            color: #084298;
+
+        }
+
+
+        .status-in_progress {
+
+            background: #cff4fc;
+
+            color: #055160;
+
+        }
+
+
+        .status-resolved {
+
+            background: #d1e7dd;
+
+            color: #0f5132;
+
+        }
+
+
+        .complaint-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 12px;
+
+        }
+
+
+        .info-label {
+
+            display: block;
+
+            color: #98a2b3;
+
+            font-size: 10px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 3px;
+
+        }
+
+
+        .info-value {
+
+            font-size: 12px;
+
+            font-weight: bold;
+
+        }
+
+
+        .description {
+
+            margin-top: 13px;
+
+            padding: 11px;
+
+            background: #f8f9fc;
+
+            border-radius: 7px;
+
+            font-size: 12px;
+
+            line-height: 1.5;
+
+        }
+
+
+        .department {
+
+            color: #6941c6;
+
+        }
+
+
+        /* =================================================
+           PROFILE SECTION
+        ================================================= */
+
+        .profile-section {
+
+            display: none;
+
+        }
+
+
+        .profile-header {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #123b70,
+                    #1769e0
+                );
+
+            color: white;
+
+            border-radius: 12px;
+
+            padding: 30px;
+
+            margin-bottom: 20px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 20px;
+
+        }
+
+
+        .profile-avatar {
+
+            width: 75px;
+
+            height: 75px;
+
+            border-radius: 50%;
+
+            background: white;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            font-size: 35px;
+
+        }
+
+
+        .profile-header h2 {
+
+            margin: 0 0 5px;
+
+        }
+
+
+        .profile-header p {
+
+            margin: 0;
+
+            opacity: .8;
+
+            font-size: 13px;
+
+        }
+
+
+        .profile-info-card {
+
+            background: white;
+
+            border-radius: 12px;
+
+            padding: 10px 25px;
+
+            border:
+                1px solid #eaecf0;
+
+            box-shadow:
+                0 3px 12px
+                rgba(0,0,0,.04);
+
+        }
+
+
+        .profile-row {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 18px 5px;
+
+            border-bottom:
+                1px solid #eaecf0;
+
+        }
+
+
+        .profile-row:last-child {
+
+            border-bottom: none;
+
+        }
+
+
+        .profile-label {
+
+            color: #667085;
+
+            font-size: 13px;
+
+        }
+
+
+        .profile-value {
+
+            font-weight: bold;
+
+            font-size: 14px;
+
+            color: #172b4d;
+
+        }
+
+
+        /* =================================================
+           NOTIFICATION SECTION
+        ================================================= */
+
+        .notification-section {
+
+            display: none;
+
+        }
+
+
+        .notification-card {
+
+            background: white;
+
+            border:
+                1px solid #eaecf0;
+
+            border-radius: 10px;
+
+            padding: 18px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .notification-title {
+
+            font-weight: bold;
+
+            color: #123b70;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .notification-text {
+
+            color: #667085;
+
+            font-size: 13px;
+
+        }
+
+
+        /* =================================================
+           LOADING / EMPTY
+        ================================================= */
+
+        .loading {
+
+            text-align: center;
+
+            padding: 35px;
+
+            color: #667085;
+
+        }
+
+
+        .empty {
+
+            text-align: center;
+
+            padding: 35px;
+
+            color: #667085;
+
+        }
+
+
+        /* =================================================
+           MOBILE
+        ================================================= */
+
+        @media (max-width: 900px) {
+
+            .sidebar {
+
+                width: 210px;
+
+            }
+
+            .main {
+
+                margin-left: 210px;
+
+                width:
+                    calc(100% - 210px);
+
+            }
+
+            .stats {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+            .complaint-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            .sidebar {
+
+                width: 65px;
+
+            }
+
+            .sidebar-logo {
+
+                padding: 20px 10px;
+
+                text-align: center;
+
+            }
+
+            .sidebar-logo h2 {
+
+                font-size: 0;
+
+            }
+
+            .sidebar-logo h2::after {
+
+                content: "🚆";
+
+                font-size: 25px;
+
+            }
+
+            .sidebar-logo p {
+
+                display: none;
+
+            }
+
+            .menu-item {
+
+                justify-content: center;
+
+                padding: 13px 5px;
+
+            }
+
+            .menu-item span:not(.menu-icon) {
+
+                display: none;
+
+            }
+
+            .sidebar-user {
+
+                display: none;
+
+            }
+
+            .main {
+
+                margin-left: 65px;
+
+                width:
+                    calc(100% - 65px);
+
+            }
+
+            .topbar {
+
+                padding: 0 15px;
+
+            }
+
+            .page-title {
+
+                font-size: 16px;
+
+            }
+
+            .submit-top-btn {
+
+                display: none;
+
+            }
+
+            .content {
+
+                padding: 15px;
+
+            }
+
+            .stats {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .complaint-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .profile-row {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 5px;
+
+            }
+
+        }
+
+    </style>
+
 </head>
 
-<body class="dashboard-page">
 
-    <!-- =========================
-         TOP NAVBAR
-    ========================== -->
+<body>
 
-    <header class="dashboard-navbar">
 
-        <div class="logo">
-            🚆 RailCare AI
+<div class="layout">
+
+
+    <!-- =================================================
+         LEFT SIDEBAR
+    ================================================== -->
+
+    <aside class="sidebar">
+
+
+        <div class="sidebar-logo">
+
+            <h2>
+                🚆 RailCare AI
+            </h2>
+
+            <p>
+                Railway Complaint Management
+            </p>
+
         </div>
 
-        <div class="nav-user">
 
-            <div class="user-avatar" id="userAvatar">
-                U
-            </div>
+        <nav class="sidebar-menu">
 
-            <div class="user-info">
 
-                <strong id="userName">
-                    User
-                </strong>
+            <!-- DASHBOARD -->
+
+            <div
+                class="menu-item active"
+                onclick="showDashboard()"
+                id="dashboardMenu"
+            >
+
+                <span class="menu-icon">
+                    🏠
+                </span>
 
                 <span>
-                    Passenger
+                    Dashboard
                 </span>
 
             </div>
 
-            <button
-                id="logoutButton"
-                class="logout-button"
+
+            <!-- SUBMIT COMPLAINT -->
+
+            <div
+                class="menu-item"
+                onclick="goToSubmitComplaint()"
             >
-                Logout
-            </button>
+
+                <span class="menu-icon">
+                    📝
+                </span>
+
+                <span>
+                    Submit Complaint
+                </span>
+
+            </div>
+
+
+            <!-- MY COMPLAINTS -->
+
+            <div
+                class="menu-item"
+                onclick="goToMyComplaints()"
+            >
+
+                <span class="menu-icon">
+                    📋
+                </span>
+
+                <span>
+                    My Complaints
+                </span>
+
+            </div>
+
+
+            <!-- NOTIFICATION -->
+
+            <div
+                class="menu-item"
+                onclick="showNotifications()"
+                id="notificationMenu"
+            >
+
+                <span class="menu-icon">
+                    🔔
+                </span>
+
+                <span>
+                    Notifications
+                </span>
+
+            </div>
+
+
+            <!-- MY PROFILE -->
+
+            <div
+                class="menu-item"
+                onclick="showProfile()"
+                id="profileMenu"
+            >
+
+                <span class="menu-icon">
+                    👤
+                </span>
+
+                <span>
+                    My Profile
+                </span>
+
+            </div>
+
+
+        </nav>
+
+
+        <!-- SIDEBAR USER -->
+
+        <div class="sidebar-user">
+
+            <div class="sidebar-user-small">
+                Logged in as
+            </div>
+
+            <div
+                class="sidebar-user-name"
+                id="sidebarUserName"
+            >
+                Loading...
+            </div>
 
         </div>
 
-    </header>
+
+    </aside>
 
 
-    <!-- =========================
-         DASHBOARD LAYOUT
-    ========================== -->
+    <!-- =================================================
+         MAIN
+    ================================================== -->
 
-    <div class="dashboard-layout">
+    <main class="main">
 
 
-        <!-- SIDEBAR -->
+        <!-- =================================================
+             TOP BAR
+        ================================================== -->
 
-        <aside class="sidebar">
+        <header class="topbar">
 
-            <div class="sidebar-title">
-                PASSENGER MENU
+
+            <div
+                class="page-title"
+                id="pageTitle"
+            >
+                Dashboard
             </div>
 
 
-            <a
-                href="dashboard.html"
-                class="sidebar-link active"
-            >
-                🏠
-                <span>Dashboard</span>
-            </a>
+            <div class="top-actions">
 
 
-            <a
-                href="submit-complaint.html"
-                class="sidebar-link"
-            >
-                📝
-                <span>Submit Complaint</span>
-            </a>
-
-
-            <a
-                href="my-complaints.html"
-                class="sidebar-link"
-            >
-                📋
-                <span>My Complaints</span>
-            </a>
-
-
-            <a
-                href="#"
-                class="sidebar-link"
-            >
-                🔔
-                <span>Notifications</span>
-            </a>
-
-
-            <a
-                href="#"
-                class="sidebar-link"
-            >
-                👤
-                <span>My Profile</span>
-            </a>
-
-
-            <div class="sidebar-bottom">
+                <!-- TOP SUBMIT BUTTON -->
 
                 <button
-                    id="sidebarLogout"
-                    class="sidebar-logout"
+                    class="submit-top-btn"
+                    onclick="goToSubmitComplaint()"
                 >
-                    🚪 Logout
+
+                    📝 Submit Complaint
+
                 </button>
+
+
+                <!-- LOGOUT -->
+
+                <button
+                    class="logout-btn"
+                    onclick="logout()"
+                >
+
+                    Logout
+
+                </button>
+
 
             </div>
 
-        </aside>
+
+        </header>
 
 
-        <!-- =========================
-             MAIN CONTENT
-        ========================== -->
+        <!-- =================================================
+             CONTENT
+        ================================================== -->
 
-        <main class="dashboard-content">
+        <div class="content">
 
 
-            <!-- Welcome -->
+            <!-- =================================================
+                 DASHBOARD VIEW
+            ================================================== -->
 
-            <section class="welcome-section">
+            <section
+                id="dashboardSection"
+            >
 
-                <div>
 
-                    <span class="dashboard-label">
-                        PASSENGER DASHBOARD
-                    </span>
+                <div class="welcome">
 
-                    <h1>
-                        Welcome back,
-                        <span id="welcomeName">
-                            Passenger
-                        </span> 👋
+                    <h1 id="welcomeText">
+                        Welcome!
                     </h1>
 
                     <p>
-                        Manage your railway complaints and
-                        track their progress from one place.
+                        Manage your railway complaints
+                        and track their status from here.
                     </p>
 
                 </div>
 
 
-                <a
-                    href="submit-complaint.html"
-                    class="dashboard-primary-button"
-                >
-                    + Submit Complaint
-                </a>
+                <!-- STATISTICS -->
 
-            </section>
+                <div class="stats">
 
 
-            <!-- =========================
-                 STATISTICS
-            ========================== -->
+                    <div class="stat-card">
 
-            <section class="stats-grid">
-
-
-                <div class="stat-card">
-
-                    <div class="stat-icon blue">
-                        📋
-                    </div>
-
-                    <div>
-
-                        <span>
-                            Total Complaints
-                        </span>
-
-                        <strong id="totalComplaints">
-                            0
-                        </strong>
-
-                    </div>
-
-                </div>
-
-
-                <div class="stat-card">
-
-                    <div class="stat-icon orange">
-                        ⏳
-                    </div>
-
-                    <div>
-
-                        <span>
-                            Pending
-                        </span>
-
-                        <strong id="pendingComplaints">
-                            0
-                        </strong>
-
-                    </div>
-
-                </div>
-
-
-                <div class="stat-card">
-
-                    <div class="stat-icon green">
-                        ✓
-                    </div>
-
-                    <div>
-
-                        <span>
-                            Resolved
-                        </span>
-
-                        <strong id="resolvedComplaints">
-                            0
-                        </strong>
-
-                    </div>
-
-                </div>
-
-
-                <div class="stat-card">
-
-                    <div class="stat-icon red">
-                        🚨
-                    </div>
-
-                    <div>
-
-                        <span>
-                            High Priority
-                        </span>
-
-                        <strong id="highPriorityComplaints">
-                            0
-                        </strong>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- =========================
-                 QUICK ACTIONS
-            ========================== -->
-
-            <section class="dashboard-section">
-
-                <div class="section-heading">
-
-                    <div>
-
-                        <h2>
-                            Quick Actions
-                        </h2>
-
-                        <p>
-                            Frequently used passenger services.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <div class="quick-action-grid">
-
-
-                    <a
-                        href="submit-complaint.html"
-                        class="quick-action-card"
-                    >
-
-                        <div class="quick-icon">
-                            📝
-                        </div>
-
-                        <div>
-
-                            <h3>
-                                Submit Complaint
-                            </h3>
-
-                            <p>
-                                Report a railway issue.
-                            </p>
-
-                        </div>
-
-                        <span class="arrow">
-                            →
-                        </span>
-
-                    </a>
-
-
-                    <a
-                        href="my-complaints.html"
-                        class="quick-action-card"
-                    >
-
-                        <div class="quick-icon">
+                        <div class="stat-icon">
                             📋
                         </div>
 
-                        <div>
-
-                            <h3>
-                                Track Complaints
-                            </h3>
-
-                            <p>
-                                View your complaint status.
-                            </p>
-
+                        <div class="stat-title">
+                            Total Complaints
                         </div>
 
-                        <span class="arrow">
-                            →
-                        </span>
-
-                    </a>
-
-
-                    <a
-                        href="#"
-                        class="quick-action-card"
-                    >
-
-                        <div class="quick-icon">
-                            🔔
+                        <div
+                            class="stat-number"
+                            id="totalCount"
+                        >
+                            0
                         </div>
 
-                        <div>
+                    </div>
 
-                            <h3>
-                                Notifications
-                            </h3>
 
-                            <p>
-                                View complaint updates.
-                            </p>
+                    <div class="stat-card">
 
+                        <div class="stat-icon">
+                            ⏳
                         </div>
 
-                        <span class="arrow">
-                            →
-                        </span>
+                        <div class="stat-title">
+                            Pending
+                        </div>
 
-                    </a>
+                        <div
+                            class="stat-number"
+                            id="pendingCount"
+                        >
+                            0
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            🔄
+                        </div>
+
+                        <div class="stat-title">
+                            In Progress
+                        </div>
+
+                        <div
+                            class="stat-number"
+                            id="progressCount"
+                        >
+                            0
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            ✅
+                        </div>
+
+                        <div class="stat-title">
+                            Resolved
+                        </div>
+
+                        <div
+                            class="stat-number"
+                            id="resolvedCount"
+                        >
+                            0
+                        </div>
+
+                    </div>
+
 
                 </div>
 
-            </section>
+
+                <!-- RECENT COMPLAINTS -->
+
+                <section class="section">
 
 
-            <!-- =========================
-                 RECENT COMPLAINTS
-            ========================== -->
-
-            <section class="dashboard-section">
-
-                <div class="section-heading">
-
-                    <div>
+                    <div class="section-header">
 
                         <h2>
                             Recent Complaints
                         </h2>
 
+
+                        <button
+                            class="view-btn"
+                            onclick="goToMyComplaints()"
+                        >
+                            View All
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="complaintsContainer"
+                    >
+
+                        <div class="loading">
+                            Loading complaints...
+                        </div>
+
+                    </div>
+
+
+                </section>
+
+
+            </section>
+
+
+            <!-- =================================================
+                 PROFILE VIEW
+            ================================================== -->
+
+            <section
+                id="profileSection"
+                class="profile-section"
+            >
+
+
+                <div class="profile-header">
+
+
+                    <div class="profile-avatar">
+                        👤
+                    </div>
+
+
+                    <div>
+
+                        <h2 id="profileHeaderName">
+                            My Profile
+                        </h2>
+
                         <p>
-                            Your latest submitted complaints.
+                            Your RailCare AI account information
                         </p>
 
                     </div>
 
-                    <a
-                        href="my-complaints.html"
-                        class="view-all"
-                    >
-                        View All
-                    </a>
 
                 </div>
 
 
-                <div class="complaints-table-container">
-
-                    <table class="complaints-table">
-
-                        <thead>
-
-                            <tr>
-
-                                <th>
-                                    Complaint ID
-                                </th>
-
-                                <th>
-                                    Category
-                                </th>
-
-                                <th>
-                                    Description
-                                </th>
-
-                                <th>
-                                    Status
-                                </th>
-
-                                <th>
-                                    Priority
-                                </th>
-
-                            </tr>
-
-                        </thead>
+                <div
+                    class="profile-info-card"
+                    id="profileInfoCard"
+                >
 
 
-                        <tbody id="recentComplaints">
+                    <div class="profile-row">
 
-                            <tr>
+                        <span class="profile-label">
+                            👤 Full Name
+                        </span>
 
-                                <td colspan="5">
-                                    No complaints submitted yet.
-                                </td>
+                        <span
+                            class="profile-value"
+                            id="profileName"
+                        >
+                            Loading...
+                        </span>
 
-                            </tr>
+                    </div>
 
-                        </tbody>
 
-                    </table>
+                    <div class="profile-row">
+
+                        <span class="profile-label">
+                            📧 Email Address
+                        </span>
+
+                        <span
+                            class="profile-value"
+                            id="profileEmail"
+                        >
+                            Loading...
+                        </span>
+
+                    </div>
+
+
+                    <div class="profile-row">
+
+                        <span class="profile-label">
+                            📱 Mobile Number
+                        </span>
+
+                        <span
+                            class="profile-value"
+                            id="profilePhone"
+                        >
+                            Loading...
+                        </span>
+
+                    </div>
+
+
+                    <div class="profile-row">
+
+                        <span class="profile-label">
+                            🆔 User ID
+                        </span>
+
+                        <span
+                            class="profile-value"
+                            id="profileId"
+                        >
+                            Loading...
+                        </span>
+
+                    </div>
+
+
+                    <div class="profile-row">
+
+                        <span class="profile-label">
+                            👤 Account Type
+                        </span>
+
+                        <span
+                            class="profile-value"
+                            id="profileRole"
+                        >
+                            Loading...
+                        </span>
+
+                    </div>
+
 
                 </div>
+
 
             </section>
 
-        </main>
 
-    </div>
+            <!-- =================================================
+                 NOTIFICATIONS
+            ================================================== -->
+
+            <section
+                id="notificationSection"
+                class="notification-section"
+            >
 
 
-    <script src="js/api.js"></script>
-    <script src="js/dashboard.js"></script>
+                <section class="section">
+
+
+                    <div class="section-header">
+
+                        <h2>
+                            🔔 Notifications
+                        </h2>
+
+                    </div>
+
+
+                    <div
+                        id="notificationContainer"
+                    >
+
+                        <div class="notification-card">
+
+                            <div class="notification-title">
+
+                                Welcome to RailCare AI
+
+                            </div>
+
+                            <div class="notification-text">
+
+                                You can submit railway complaints
+                                and track their progress from
+                                your dashboard.
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+                </section>
+
+
+            </section>
+
+
+        </div>
+
+
+    </main>
+
+
+</div>
+
+
+<script>
+
+
+// =====================================================
+// API
+// =====================================================
+
+const API_URL =
+    "http://127.0.0.1:8000";
+
+
+let accessToken =
+    localStorage.getItem(
+        "access_token"
+    );
+
+
+// =====================================================
+// CHECK LOGIN
+// =====================================================
+
+if (!accessToken) {
+
+    window.location.href =
+        "login.html";
+
+}
+
+
+// =====================================================
+// PAGE LOAD
+// =====================================================
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        loadUser();
+
+        loadComplaints();
+
+    }
+);
+
+
+// =====================================================
+// LOAD USER
+// =====================================================
+
+async function loadUser() {
+
+    try {
+
+        const response =
+            await fetch(
+                `${API_URL}/auth/me`,
+                {
+
+                    method: "GET",
+
+                    headers: {
+
+                        "Authorization":
+                            "Bearer " +
+                            accessToken,
+
+                        "Accept":
+                            "application/json"
+
+                    }
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        console.log(
+            "User:",
+            data
+        );
+
+
+        if (!response.ok) {
+
+            if (
+                response.status === 401
+            ) {
+
+                logout();
+
+                return;
+
+            }
+
+            throw new Error(
+                data.detail ||
+                "Unable to load user"
+            );
+
+        }
+
+
+        // HEADER / SIDEBAR
+
+        document.getElementById(
+            "sidebarUserName"
+        ).textContent =
+            data.name || "User";
+
+
+        document.getElementById(
+            "welcomeText"
+        ).textContent =
+            "Welcome, " +
+            (data.name || "User") +
+            "!";
+
+
+        // PROFILE
+
+        document.getElementById(
+            "profileHeaderName"
+        ).textContent =
+            data.name || "My Profile";
+
+
+        document.getElementById(
+            "profileName"
+        ).textContent =
+            data.name || "-";
+
+
+        document.getElementById(
+            "profileEmail"
+        ).textContent =
+            data.email || "-";
+
+
+        document.getElementById(
+            "profilePhone"
+        ).textContent =
+            data.phone || "-";
+
+
+        document.getElementById(
+            "profileId"
+        ).textContent =
+            data.id || "-";
+
+
+        document.getElementById(
+            "profileRole"
+        ).textContent =
+            data.role === "admin"
+                ? "Administrator"
+                : "Passenger";
+
+
+    }
+    catch (error) {
+
+        console.error(
+            "User loading error:",
+            error
+        );
+
+    }
+
+}
+
+
+// =====================================================
+// LOAD COMPLAINTS
+// =====================================================
+
+async function loadComplaints() {
+
+    const container =
+        document.getElementById(
+            "complaintsContainer"
+        );
+
+
+    try {
+
+        const response =
+            await fetch(
+                `${API_URL}/complaints/my`,
+                {
+
+                    method: "GET",
+
+                    headers: {
+
+                        "Authorization":
+                            "Bearer " +
+                            accessToken,
+
+                        "Accept":
+                            "application/json"
+
+                    }
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        console.log(
+            "Dashboard complaints:",
+            data
+        );
+
+
+        if (!response.ok) {
+
+            if (
+                response.status === 401
+            ) {
+
+                logout();
+
+                return;
+
+            }
+
+
+            throw new Error(
+                data.detail ||
+                "Unable to load complaints"
+            );
+
+        }
+
+
+        const complaints =
+            Array.isArray(data)
+                ? data
+                : [];
+
+
+        updateStatistics(
+            complaints
+        );
+
+
+        renderComplaints(
+            complaints
+        );
+
+
+    }
+    catch (error) {
+
+        console.error(
+            "Complaint error:",
+            error
+        );
+
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                Unable to load complaints.
+
+                <br><br>
+
+                <button
+                    class="view-btn"
+                    onclick="loadComplaints()"
+                >
+                    Try Again
+                </button>
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+// =====================================================
+// STATISTICS
+// =====================================================
+
+function updateStatistics(
+    complaints
+) {
+
+    document.getElementById(
+        "totalCount"
+    ).textContent =
+        complaints.length;
+
+
+    document.getElementById(
+        "pendingCount"
+    ).textContent =
+        complaints.filter(
+            c =>
+                c.status === "submitted"
+        ).length;
+
+
+    document.getElementById(
+        "progressCount"
+    ).textContent =
+        complaints.filter(
+            c =>
+                c.status === "in_progress"
+        ).length;
+
+
+    document.getElementById(
+        "resolvedCount"
+    ).textContent =
+        complaints.filter(
+            c =>
+                c.status === "resolved"
+        ).length;
+
+}
+
+
+// =====================================================
+// RENDER COMPLAINTS
+// =====================================================
+
+function renderComplaints(
+    complaints
+) {
+
+    const container =
+        document.getElementById(
+            "complaintsContainer"
+        );
+
+
+    if (
+        complaints.length === 0
+    ) {
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                <h3>
+                    No complaints yet
+                </h3>
+
+                <p>
+                    You haven't submitted any complaints.
+                </p>
+
+                <button
+                    class="view-btn"
+                    onclick="goToSubmitComplaint()"
+                >
+                    Submit Complaint
+                </button>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    const recent =
+        [...complaints]
+            .sort(
+                (a, b) =>
+                    Number(b.id) -
+                    Number(a.id)
+            )
+            .slice(0, 5);
+
+
+    container.innerHTML =
+        recent
+            .map(
+                complaintHTML
+            )
+            .join("");
+
+}
+
+
+// =====================================================
+// COMPLAINT HTML
+// =====================================================
+
+function complaintHTML(
+    complaint
+) {
+
+    const status =
+        complaint.status ||
+        "submitted";
+
+
+    return `
+
+        <div class="complaint">
+
+
+            <div class="complaint-top">
+
+                <div class="complaint-id">
+
+                    Complaint #
+
+                    ${escapeHTML(
+                        String(
+                            complaint.id || "-"
+                        )
+                    )}
+
+                </div>
+
+
+                <span
+                    class="status status-${escapeHTML(
+                        status
+                    )}"
+                >
+
+                    ${formatStatus(
+                        status
+                    )}
+
+                </span>
+
+            </div>
+
+
+            <div class="complaint-grid">
+
+
+                <div>
+
+                    <span class="info-label">
+                        Train
+                    </span>
+
+                    <span class="info-value">
+
+                        ${escapeHTML(
+                            complaint.train_number ||
+                            "-"
+                        )}
+
+                        -
+
+                        ${escapeHTML(
+                            complaint.train_name ||
+                            "-"
+                        )}
+
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <span class="info-label">
+                        Station
+                    </span>
+
+                    <span class="info-value">
+
+                        ${escapeHTML(
+                            complaint.station ||
+                            "-"
+                        )}
+
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <span class="info-label">
+                        Coach
+                    </span>
+
+                    <span class="info-value">
+
+                        ${escapeHTML(
+                            complaint.coach_number ||
+                            "-"
+                        )}
+
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <span class="info-label">
+                        Category
+                    </span>
+
+                    <span class="info-value">
+
+                        ${escapeHTML(
+                            complaint.category ||
+                            "-"
+                        )}
+
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <span class="info-label">
+                        Priority
+                    </span>
+
+                    <span class="info-value">
+
+                        ${escapeHTML(
+                            complaint.priority ||
+                            "-"
+                        ).toUpperCase()}
+
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <span class="info-label">
+                        Department
+                    </span>
+
+                    <span
+                        class="info-value department"
+                    >
+
+                        ${escapeHTML(
+                            complaint.department ||
+                            "-"
+                        )}
+
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="description">
+
+                <strong>
+                    Complaint:
+                </strong>
+
+                ${escapeHTML(
+                    complaint.description ||
+                    "-"
+                )}
+
+            </div>
+
+
+            ${
+                complaint.image_path
+                ?
+                `
+                <div style="
+                    margin-top:10px;
+                    color:#198754;
+                    font-size:12px;
+                    font-weight:bold;
+                ">
+                    📷 Picture attached
+                </div>
+                `
+                :
+                ""
+            }
+
+
+        </div>
+
+    `;
+
+}
+
+
+// =====================================================
+// SHOW DASHBOARD
+// =====================================================
+
+function showDashboard() {
+
+    document.getElementById(
+        "dashboardSection"
+    ).style.display =
+        "block";
+
+
+    document.getElementById(
+        "profileSection"
+    ).style.display =
+        "none";
+
+
+    document.getElementById(
+        "notificationSection"
+    ).style.display =
+        "none";
+
+
+    document.getElementById(
+        "pageTitle"
+    ).textContent =
+        "Dashboard";
+
+
+    setActiveMenu(
+        "dashboardMenu"
+    );
+
+}
+
+
+// =====================================================
+// SHOW PROFILE
+// =====================================================
+
+function showProfile() {
+
+    document.getElementById(
+        "dashboardSection"
+    ).style.display =
+        "none";
+
+
+    document.getElementById(
+        "profileSection"
+    ).style.display =
+        "block";
+
+
+    document.getElementById(
+        "notificationSection"
+    ).style.display =
+        "none";
+
+
+    document.getElementById(
+        "pageTitle"
+    ).textContent =
+        "My Profile";
+
+
+    setActiveMenu(
+        "profileMenu"
+    );
+
+
+    // Reload latest information
+
+    loadUser();
+
+}
+
+
+// =====================================================
+// SHOW NOTIFICATIONS
+// =====================================================
+
+function showNotifications() {
+
+    document.getElementById(
+        "dashboardSection"
+    ).style.display =
+        "none";
+
+
+    document.getElementById(
+        "profileSection"
+    ).style.display =
+        "none";
+
+
+    document.getElementById(
+        "notificationSection"
+    ).style.display =
+        "block";
+
+
+    document.getElementById(
+        "pageTitle"
+    ).textContent =
+        "Notifications";
+
+
+    setActiveMenu(
+        "notificationMenu"
+    );
+
+}
+
+
+// =====================================================
+// ACTIVE SIDEBAR MENU
+// =====================================================
+
+function setActiveMenu(
+    activeId
+) {
+
+    const items =
+        document.querySelectorAll(
+            ".menu-item"
+        );
+
+
+    items.forEach(
+        item => {
+
+            item.classList.remove(
+                "active"
+            );
+
+        }
+    );
+
+
+    document.getElementById(
+        activeId
+    ).classList.add(
+        "active"
+    );
+
+}
+
+
+// =====================================================
+// NAVIGATION
+// =====================================================
+
+function goToSubmitComplaint() {
+
+    window.location.href =
+        "submit-complaint.html";
+
+}
+
+
+function goToMyComplaints() {
+
+    window.location.href =
+        "my-complaints.html";
+
+}
+
+
+// =====================================================
+// LOGOUT
+// =====================================================
+
+function logout() {
+
+    localStorage.removeItem(
+        "access_token"
+    );
+
+    localStorage.removeItem(
+        "user"
+    );
+
+
+    window.location.href =
+        "login.html";
+
+}
+
+
+// =====================================================
+// HELPERS
+// =====================================================
+
+function formatStatus(
+    status
+) {
+
+    return String(status)
+
+        .replace(
+            /_/g,
+            " "
+        )
+
+        .replace(
+            /\b\w/g,
+            function(letter) {
+
+                return letter.toUpperCase();
+
+            }
+        );
+
+}
+
+
+function escapeHTML(
+    value
+) {
+
+    const div =
+        document.createElement(
+            "div"
+        );
+
+    div.textContent =
+        value;
+
+    return div.innerHTML;
+
+}
+
+</script>
+
 
 </body>
 

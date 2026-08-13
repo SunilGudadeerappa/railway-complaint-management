@@ -1,13 +1,5 @@
-from datetime import datetime
-
-from sqlalchemy import (
-    Column,
-    Integer,
-    String,
-    Text,
-    DateTime,
-    ForeignKey
-)
+from sqlalchemy import Column, Integer, String, Text, DateTime
+from sqlalchemy.sql import func
 
 from app.database.connection import Base
 
@@ -16,24 +8,32 @@ class Complaint(Base):
 
     __tablename__ = "complaints"
 
-    # Primary key
+    # ==========================================
+    # PRIMARY KEY
+    # ==========================================
+
     id = Column(
         Integer,
         primary_key=True,
         index=True
     )
 
-    # Passenger who submitted the complaint
+    # ==========================================
+    # USER
+    # ==========================================
+
     user_id = Column(
         Integer,
-        ForeignKey("users.id"),
         nullable=False,
         index=True
     )
 
-    # Railway details
+    # ==========================================
+    # RAILWAY INFORMATION
+    # ==========================================
+
     train_number = Column(
-        String(20),
+        String(50),
         nullable=True
     )
 
@@ -43,50 +43,72 @@ class Complaint(Base):
     )
 
     station = Column(
-        String(150),
+        String(100),
         nullable=True
     )
 
     coach_number = Column(
-        String(20),
+        String(50),
         nullable=True
     )
 
-    # Complaint information
+    # ==========================================
+    # AI CLASSIFICATION
+    # ==========================================
+
     category = Column(
         String(100),
         nullable=False
     )
+
+    priority = Column(
+        String(50),
+        nullable=False,
+        default="medium"
+    )
+
+    # ==========================================
+    # COMPLAINT DESCRIPTION
+    # ==========================================
 
     description = Column(
         Text,
         nullable=False
     )
 
-    # Complaint priority
-    priority = Column(
-        String(20),
-        default="medium",
-        nullable=False
-    )
+    # ==========================================
+    # COMPLAINT STATUS
+    # ==========================================
 
-    # Complaint status
     status = Column(
-        String(30),
-        default="submitted",
-        nullable=False
+        String(50),
+        nullable=False,
+        default="submitted"
+    )
+    department = Column(String(100), nullable=True)
+
+    # ==========================================
+    # COMPLAINT IMAGE / EVIDENCE
+    # ==========================================
+
+    image_path = Column(
+        String(500),
+        nullable=True
     )
 
-    # Date and time
+    # ==========================================
+    # TIMESTAMPS
+    # ==========================================
+
     created_at = Column(
         DateTime,
-        default=datetime.utcnow,
+        server_default=func.now(),
         nullable=False
     )
 
     updated_at = Column(
         DateTime,
-        default=datetime.utcnow,
-        onupdate=datetime.utcnow,
+        server_default=func.now(),
+        onupdate=func.now(),
         nullable=False
     )

@@ -1,183 +1,379 @@
-const registerForm =
-    document.getElementById("registerForm");
+const API_URL = "http://127.0.0.1:8000";
 
-if (registerForm) {
 
-    registerForm.addEventListener(
-        "submit",
-        async function(event) {
+// ======================================================
+// LOGIN
+// ======================================================
 
-            event.preventDefault();
+async function loginUser(event) {
 
-            const name =
-                document.getElementById("name").value.trim();
+    event.preventDefault();
 
-            const email =
-                document.getElementById("email").value.trim();
+    const email =
+        document.getElementById("email")
+            .value.trim();
 
-            const phone =
-                document.getElementById("phone").value.trim();
+    const password =
+        document.getElementById("password")
+            .value;
 
-            const password =
-                document.getElementById("password").value;
 
-            const confirmPassword =
-                document.getElementById("confirmPassword").value;
+    if (!email || !password) {
 
-            const message =
-                document.getElementById("registerMessage");
+        alert("Please enter email and password.");
 
-            if (password !== confirmPassword) {
-                message.textContent =
-                    "Passwords do not match.";
+        return;
+    }
 
-                message.style.color = "red";
-                return;
+
+    try {
+
+        console.log("Sending login request...");
+
+
+        const response = await fetch(
+            `${API_URL}/auth/login`,
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type":
+                        "application/json"
+                },
+
+                body: JSON.stringify({
+                    email: email,
+                    password: password
+                })
             }
+        );
 
-            const userData = {
-                name: name,
-                email: email,
-                phone: phone,
-                password: password
-            };
 
-            try {
+        const data =
+            await response.json();
 
-                message.textContent =
-                    "Creating your account...";
 
-                const result = await apiRequest(
-                    "/auth/register",
-                    "POST",
-                    userData
-                );
+        console.log(
+            "Login response:",
+            data
+        );
 
-                message.textContent =
-                    result.message;
 
-                message.style.color = "green";
+        if (!response.ok) {
 
-                registerForm.reset();
+            alert(
+                data.detail ||
+                "Login failed."
+            );
 
-                setTimeout(function() {
-                    window.location.href =
-                        "login.html";
-                }, 1500);
-
-            } catch (error) {
-
-                console.error(
-                    "Registration error:",
-                    error
-                );
-
-                message.textContent =
-                    error.message;
-
-                message.style.color = "red";
-            }
+            return;
         }
+
+
+        // Save JWT
+        localStorage.setItem(
+            "access_token",
+            data.access_token
+        );
+
+
+        // Save user
+        localStorage.setItem(
+            "user",
+            JSON.stringify(
+                data.user
+            )
+        );
+
+
+        console.log(
+            "Login successful:",
+            data.user
+        );
+
+
+        // Admin
+        if (
+            data.user.role === "admin"
+        ) {
+
+            window.location.href =
+                "admin/dashboard.html";
+
+        }
+
+        // Normal passenger
+        else {
+
+            window.location.href =
+                "dashboard.html";
+
+        }
+
+
+    }
+    catch (error) {
+
+        console.error(
+            "LOGIN ERROR:",
+            error
+        );
+
+
+        alert(
+            "Cannot connect to RailCare server.\n\n" +
+            "Make sure FastAPI is running on port 8000."
+        );
+    }
+}
+
+
+// ======================================================
+// REGISTER USER
+// ======================================================
+
+async function registerUser(event) {
+
+    event.preventDefault();
+
+
+    const name =
+        document.getElementById("name")
+            .value.trim();
+
+
+    const email =
+        document.getElementById("email")
+            .value.trim();
+
+
+    const phone =
+        document.getElementById("phone")
+            .value.trim();
+
+
+    const password =
+        document.getElementById("password")
+            .value;
+
+
+    // Validation
+
+    if (!name) {
+
+        alert("Please enter your name.");
+
+        return;
+    }
+
+
+    if (!email) {
+
+        alert("Please enter your email.");
+
+        return;
+    }
+
+
+    if (!phone) {
+
+        alert("Please enter your mobile number.");
+
+        return;
+    }
+
+
+    if (!password) {
+
+        alert("Please enter a password.");
+
+        return;
+    }
+
+
+    if (password.length < 6) {
+
+        alert(
+            "Password must contain at least 6 characters."
+        );
+
+        return;
+    }
+
+
+    console.log(
+        "Registering:",
+        {
+            name,
+            email,
+            phone
+        }
+    );
+
+
+    try {
+
+        const response =
+            await fetch(
+                `${API_URL}/auth/register`,
+                {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        name: name,
+
+                        email: email,
+
+                        phone: phone,
+
+                        password: password
+
+                    })
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        console.log(
+            "Registration response:",
+            data
+        );
+
+
+        if (!response.ok) {
+
+            alert(
+                data.detail ||
+                "Registration failed."
+            );
+
+            return;
+        }
+
+
+        alert(
+            "Registration successful!\n\n" +
+            "You can now login."
+        );
+
+
+        // Go to login
+        window.location.href =
+            "login.html";
+
+
+    }
+    catch (error) {
+
+        console.error(
+            "REGISTRATION ERROR:",
+            error
+        );
+
+
+        alert(
+            "Cannot connect to RailCare server.\n\n" +
+            "Please make sure FastAPI is running."
+        );
+    }
+}
+
+
+// ======================================================
+// LOGOUT
+// ======================================================
+
+function logout() {
+
+    localStorage.removeItem(
+        "access_token"
+    );
+
+    localStorage.removeItem(
+        "user"
+    );
+
+
+    window.location.href =
+        "login.html";
+}
+
+
+// ======================================================
+// GET USER
+// ======================================================
+
+function getLoggedInUser() {
+
+    const user =
+        localStorage.getItem(
+            "user"
+        );
+
+
+    if (!user) {
+
+        return null;
+    }
+
+
+    try {
+
+        return JSON.parse(user);
+
+    }
+    catch {
+
+        return null;
+    }
+}
+
+
+// ======================================================
+// GET TOKEN
+// ======================================================
+
+function getAccessToken() {
+
+    return localStorage.getItem(
+        "access_token"
     );
 }
-// ==========================================
-// LOGIN
-// ==========================================
-
-const loginForm =
-    document.getElementById("loginForm");
 
 
-if (loginForm) {
+// ======================================================
+// CHECK LOGIN
+// ======================================================
 
-    loginForm.addEventListener(
-        "submit",
-        async function(event) {
+function isLoggedIn() {
 
-            event.preventDefault();
-
-
-            const email =
-                document.getElementById("loginEmail")
-                .value
-                .trim();
+    return !!getAccessToken();
+}
 
 
-            const password =
-                document.getElementById("loginPassword")
-                .value;
+// ======================================================
+// ADMIN CHECK
+// ======================================================
+
+function isAdmin() {
+
+    const user =
+        getLoggedInUser();
 
 
-            const message =
-                document.getElementById("loginMessage");
-
-
-            try {
-
-                message.textContent =
-                    "Logging in...";
-
-                message.style.color =
-                    "#667085";
-
-
-                const result = await apiRequest(
-                    "/auth/login",
-                    "POST",
-                    {
-                        email: email,
-                        password: password
-                    }
-                );
-
-
-                // Store JWT
-                localStorage.setItem(
-                    "access_token",
-                    result.access_token
-                );
-
-
-                // Store user information
-                localStorage.setItem(
-                    "user",
-                    JSON.stringify(result.user)
-                );
-
-
-                message.textContent =
-                    "Login successful!";
-
-                message.style.color =
-                    "green";
-
-
-                // Redirect to dashboard
-                setTimeout(function() {
-
-                    window.location.href =
-                        "dashboard.html";
-
-                }, 800);
-
-
-            } catch (error) {
-
-                console.error(
-                    "Login error:",
-                    error
-                );
-
-
-                message.textContent =
-                    error.message;
-
-                message.style.color =
-                    "red";
-
-            }
-
-        }
+    return (
+        user &&
+        user.role === "admin"
     );
-
 }
